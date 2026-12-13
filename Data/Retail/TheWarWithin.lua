@@ -1,0 +1,610 @@
+local _, IM = ...
+
+-- The War Within — Dungeons (10)
+IM:RegisterInstance({
+    id = "retail_tww_arakara",
+    flavor = IM.FLAVOR.RETAIL,
+    expansion = IM.EXPANSION.TWW,
+    instanceID = 2660,
+    instanceType = "party",
+    order = 10,
+    name = { frFR = "Ara-Kara, la cité des Échos", enUS = "Ara-Kara, City of Echoes" },
+    subtitle = { frFR = "The War Within — Donjon", enUS = "The War Within — Dungeon" },
+    interrupts = {
+        {
+            spellID = nil,
+            fallbackIcon = 136042,
+            fallbackName = { frFR = "Déferlante résonnante / Salve de venin", enUS = "Resonant Barrage / Venom Volley" },
+            caster = { frFR = "Éclaireuse trilleuse / Lance-toile", enUS = "Trilling Attendant / Hulking Bloodguard" },
+            isBoss = false,
+            action = IM.ACTION.KICK,
+            priority = IM.PRIORITY.CRITICAL,
+            note = {
+                frFR = "Énorme AoE sur le groupe + Poison — rotation de kicks stricte (ou stun sur Salve révoltante).",
+                enUS = "Massive party AoE + Poison — strict interrupt rotation (stun Revolting Volley).",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
+            roleNotes = {
+                HEALER = {
+                    frFR = "Soigneur : dissiper les Poisons immédiatement si une salve passe (Avanoxx / trash).",
+                    enUS = "Healer: dispel Poisons immediately if a volley lands.",
+                },
+            },
+        },
+        {
+            spellID = nil,
+            fallbackIcon = 136197,
+            fallbackName = { frFR = "Lien de sang / Étreinte d'ombre", enUS = "Web Bolt / Horrifying Shrill" },
+            caster = { frFR = "Tisseuse nérubienne / Ki'katal", enUS = "Ixin / Ki'katal the Harvester" },
+            isBoss = true,
+            action = IM.ACTION.STOP,
+            priority = IM.PRIORITY.CRITICAL,
+            note = {
+                frFR = "Contrôler les Horreurs qui castent Cri horrifiant et casser la toile qui immobilise sur Ki'katal.",
+                enUS = "Stop Horrifying Shrill with CC and break rooted allies on Ki'katal.",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
+        },
+        {
+            spellID = nil,
+            fallbackIcon = 135906,
+            fallbackName = { frFR = "Sombre régénération", enUS = "Silken Restraints / Mending" },
+            caster = { frFR = "Prêtre-sang / Invocateur nérubien", enUS = "Bloodstained Webmage / Atik" },
+            isBoss = false,
+            action = IM.ACTION.KICK,
+            priority = IM.PRIORITY.HIGH,
+            note = {
+                frFR = "Couper les traits de sang pour éviter les lourds dégâts mono-cible répétés.",
+                enUS = "Interrupt repeated Web Bolts to protect targeted party members.",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
+        },
+    },
+})
+
+IM:RegisterInstance({
+    id = "retail_tww_city_of_threads",
+    flavor = IM.FLAVOR.RETAIL,
+    expansion = IM.EXPANSION.TWW,
+    instanceID = 2669,
+    instanceType = "party",
+    order = 20,
+    name = { frFR = "Cité des Fils", enUS = "City of Threads" },
+    subtitle = { frFR = "The War Within — Donjon", enUS = "The War Within — Dungeon" },
+    interrupts = {
+        {
+            spellID = nil,
+            fallbackIcon = 135906,
+            fallbackName = { frFR = "Guérison sombre / Tissage sombre", enUS = "Dark Mending / Twist Thoughts" },
+            caster = { frFR = "Tisserande royale / Héraut d'Ansurek", enUS = "Royal Venomshell / Herald of Ansurek" },
+            isBoss = false,
+            action = IM.ACTION.KICK,
+            priority = IM.PRIORITY.UTILITY,
+            note = {
+                frFR = "Soin ennemi et DoT Ombre lourds : interrompre en priorité sur les packs du quartier.",
+                enUS = "Heavy enemy heal and Shadow DoT — top interrupt priority in the city.",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
+        },
+        {
+            spellID = nil,
+            fallbackIcon = 136197,
+            fallbackName = { frFR = "Salve du Vide / Impulsion sombre", enUS = "Void Wave / Grimweave Blast" },
+            caster = { frFR = "Tisseur de l'ombre / Izo", enUS = "Eye of the Queen / Sureki Silkbinder" },
+            isBoss = true,
+            action = IM.ACTION.KICK,
+            priority = IM.PRIORITY.CRITICAL,
+            note = {
+                frFR = "Gros dégâts de groupe ; garder un kick pour Tissage de toile et Déflagration de venin.",
+                enUS = "Heavy party damage — keep kicks ready for Silk Binding and Venom Volley.",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
+        },
+        {
+            spellID = nil,
+            fallbackIcon = 136121,
+            fallbackName = { frFR = "Répulsion séismique / Charge", enUS = "earthshatter / Pheromone Veil" },
+            caster = { frFR = "Brute surékie / Scarabée royal", enUS = "Xeph'itik / Elder Shadeweaver" },
+            isBoss = false,
+            action = IM.ACTION.STOP,
+            priority = IM.PRIORITY.HIGH,
+            note = {
+                frFR = "Étourdir/repousser pour stopper les canalisations et protéger le placement.",
+                enUS = "Use stops on channeled AoEs to prevent party displacement.",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
+        },
+    },
+})
+
+IM:RegisterInstance({
+    id = "retail_tww_stonevault",
+    flavor = IM.FLAVOR.RETAIL,
+    expansion = IM.EXPANSION.TWW,
+    instanceID = 2652,
+    instanceType = "party",
+    order = 30,
+    name = { frFR = "La Cavepierre", enUS = "The Stonevault" },
+    subtitle = { frFR = "The War Within — Donjon", enUS = "The War Within — Dungeon" },
+    interrupts = {
+        {
+            spellID = nil,
+            fallbackIcon = 136197,
+            fallbackName = { frFR = "Hurlement de peur / Rugissement", enUS = "Howling Fear / Piercing Wail" },
+            caster = { frFR = "Maudit de la Cavepierre / Skarmorak", enUS = "Cursedheart Invader / Turned Speaker" },
+            isBoss = false,
+            action = IM.ACTION.KICK,
+            priority = IM.PRIORITY.CRITICAL,
+            note = {
+                frFR = "Peur de groupe très dangereuse dans les couloirs — interruption obligatoire !",
+                enUS = "Party-wide fear in tight corridors — mandatory interrupt!",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
+            roleNotes = {
+                HEALER = {
+                    frFR = "Soigneur : préparez une dissipation Magie immédiate si Hurlement de peur passe.",
+                    enUS = "Healer: keep Magic dispel ready if Howling Fear completes.",
+                },
+            },
+        },
+        {
+            spellID = nil,
+            fallbackIcon = 135812,
+            fallbackName = { frFR = "Réparation de golem / Fusion de lave", enUS = "Censor / Molten Mortar" },
+            caster = { frFR = "Forgeon / Orateur Brokk & Dorlita", enUS = "Forge Loader / Master Machinists" },
+            isBoss = true,
+            action = IM.ACTION.KICK,
+            priority = IM.PRIORITY.UTILITY,
+            note = {
+                frFR = "Maîtres machinistes : couper Trait de scories (Dorlita) et évacuer les évents enflammés.",
+                enUS = "Master Machinists: interrupt Igneous Hammer / Slag Bolt and clear flaming vents.",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
+        },
+        {
+            spellID = nil,
+            fallbackIcon = 136089,
+            fallbackName = { frFR = "Fracture de pierre / Canalisation du Vide", enUS = "Stone Bolt / Void Discharge" },
+            caster = { frFR = "Envahisseur du Vide / Eirich", enUS = "Void Bound Despoiler / Void Speaker Eirich" },
+            isBoss = true,
+            action = IM.ACTION.STOP,
+            priority = IM.PRIORITY.HIGH,
+            note = {
+                frFR = "Stun/bump les adds qui canalisent sur les cristaux (Skarmorak) et couper les traits.",
+                enUS = "Stop Void Bound channels and clear corruptions near vents on Eirich.",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
+        },
+    },
+})
+
+IM:RegisterInstance({
+    id = "retail_tww_dawnbreaker",
+    flavor = IM.FLAVOR.RETAIL,
+    expansion = IM.EXPANSION.TWW,
+    instanceID = 2662,
+    instanceType = "party",
+    order = 40,
+    name = { frFR = "Le Brise-Aube", enUS = "The Dawnbreaker" },
+    subtitle = { frFR = "The War Within — Donjon", enUS = "The War Within — Dungeon" },
+    interrupts = {
+        {
+            spellID = nil,
+            fallbackIcon = 136197,
+            fallbackName = { frFR = "Ténèbres abyssales / Salve d'ombre", enUS = "Abyssal Howl / Night Bolt" },
+            caster = { frFR = "Tisseur de la nuit / Tacticiens", enUS = "Nightfall Darkcaster / Ritualist" },
+            isBoss = false,
+            action = IM.ACTION.KICK,
+            priority = IM.PRIORITY.CRITICAL,
+            note = {
+                frFR = "Hurlement abyssal applique un énorme bouclier absorbant d'Ombre : kicker absolument !",
+                enUS = "Abyssal Howl applies a massive AoE Shadow absorb — interrupt immediately!",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
+        },
+        {
+            spellID = nil,
+            fallbackIcon = 136071,
+            fallbackName = { frFR = "Vague ténébreuse / Torment", enUS = "Tormenting Eruption / Ensnare" },
+            caster = { frFR = "Mandataire des ténèbres / Anub'ikkaj", enUS = "Nightfall Shadowmage / Anub'ikkaj" },
+            isBoss = true,
+            action = IM.ACTION.KICK,
+            priority = IM.PRIORITY.HIGH,
+            note = {
+                frFR = "Couper Éruption tourmentante sur les mini-boss et Ténèbres envahissantes.",
+                enUS = "Kick Tormenting Beam / Ensnaring Shadows on church & town mini-bosses.",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
+            roleNotes = {
+                HEALER = {
+                    frFR = "Soigneur : dissiper les DoT Ombre lourds avant les explosions de boules.",
+                    enUS = "Healer: dispel heavy Shadow DoTs before orb detonations.",
+                },
+            },
+        },
+    },
+})
+
+IM:RegisterInstance({
+    id = "retail_tww_priory",
+    flavor = IM.FLAVOR.RETAIL,
+    expansion = IM.EXPANSION.TWW,
+    instanceID = 2649,
+    instanceType = "party",
+    order = 50,
+    name = { frFR = "Prieuré de la Flamme sacrée", enUS = "Priory of the Sacred Flame" },
+    subtitle = { frFR = "The War Within — Donjon", enUS = "The War Within — Dungeon" },
+    interrupts = {
+        {
+            spellID = nil,
+            fallbackIcon = 135955,
+            fallbackName = { frFR = "Châtiment / Flamme sacrée / Soins", enUS = "Greater Heal / Holy Smite" },
+            caster = { frFR = "Prêtre fidèle / Clerc arathi", enUS = "Devout Priest / Arathi Cleric" },
+            isBoss = false,
+            action = IM.ACTION.KICK,
+            priority = IM.PRIORITY.CRITICAL,
+            note = {
+                frFR = "Soins supérieurs rend 50 % PV au pack + Lumière aveuglante sur Prioress Murrpray : kick absolu !",
+                enUS = "Greater Heal restores massive mob HP; kick Prioress Murrpray's Holy Smite & adds' heals!",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
+        },
+        {
+            spellID = nil,
+            fallbackIcon = 135812,
+            fallbackName = { frFR = "Boule de feu / Défendre", enUS = "Fireball Volley / Defend" },
+            caster = { frFR = "Mage de bataille arathi / Prieure Murrpray", enUS = "Arathi Neophyte / Prioress Murrpray" },
+            isBoss = true,
+            action = IM.ACTION.KICK,
+            priority = IM.PRIORITY.CRITICAL,
+            note = {
+                frFR = "Boule de feu des néophytes fait très mal : grouper et enchaîner les kicks / stops.",
+                enUS = "Neophyte Fireball spams hit hard — stack and chain kicks / AoE stops.",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
+        },
+        {
+            spellID = nil,
+            fallbackIcon = 135906,
+            fallbackName = { frFR = "Choc consacré / Rugissement", enUS = "Repentance / Battle Cry" },
+            caster = { frFR = "Chevalier arathi / Capitaine Dailcry", enUS = "Arathi Knight / Captain Dailcry" },
+            isBoss = true,
+            action = IM.ACTION.STOP,
+            priority = IM.PRIORITY.HIGH,
+            note = {
+                frFR = "Capitaine Dailcry : interrompre Cri de guerre (donne +dégâts) et esquiver Lance perçante.",
+                enUS = "Captain Dailcry: interrupt Battle Cry (+damage buff) and watch Pierce Armor.",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
+        },
+    },
+})
+
+IM:RegisterInstance({
+    id = "retail_tww_rookery",
+    flavor = IM.FLAVOR.RETAIL,
+    expansion = IM.EXPANSION.TWW,
+    instanceID = 2648,
+    instanceType = "party",
+    order = 60,
+    name = { frFR = "La Rookerie", enUS = "The Rookery" },
+    subtitle = { frFR = "The War Within — Donjon", enUS = "The War Within — Dungeon" },
+    interrupts = {
+        {
+            spellID = nil,
+            fallbackIcon = 136048,
+            fallbackName = { frFR = "Éclair orageux / Attraction du Vide", enUS = "Lightning Surge / Void Volley" },
+            caster = { frFR = "Chevaucheur de tempête / Maudit du Vide", enUS = "Void Cursed Crusher / Cursed Thunderer" },
+            isBoss = false,
+            action = IM.ACTION.KICK,
+            priority = IM.PRIORITY.CRITICAL,
+            note = {
+                frFR = "Énormes salves d'éclairs et du Vide : rotation de kicks stricte dans la descente.",
+                enUS = "Deadly Lightning and Void volleys — strict kick rotation on descent packs.",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
+        },
+        {
+            spellID = nil,
+            fallbackIcon = 136197,
+            fallbackName = { frFR = "Régénération corrompue / Canalisation", enUS = "Void Mending / Arcing Void" },
+            caster = { frFR = "Corrupteur du Vide / Monstruosité", enUS = "Void Ascendant / Monstrosity" },
+            isBoss = true,
+            action = IM.ACTION.STOP,
+            priority = IM.PRIORITY.HIGH,
+            note = {
+                frFR = "Couper les soins du Vide et utiliser des stops sur les éclats instables.",
+                enUS = "Interrupt Void Mending and stun unstable Void casts.",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
+        },
+    },
+})
+
+IM:RegisterInstance({
+    id = "retail_tww_darkflame_cleft",
+    flavor = IM.FLAVOR.RETAIL,
+    expansion = IM.EXPANSION.TWW,
+    instanceID = 2651,
+    instanceType = "party",
+    order = 70,
+    name = { frFR = "Faille de Flamme-Noire", enUS = "Darkflame Cleft" },
+    subtitle = { frFR = "The War Within — Donjon", enUS = "The War Within — Dungeon" },
+    interrupts = {
+        {
+            spellID = nil,
+            fallbackIcon = 135812,
+            fallbackName = { frFR = "Mèche allumée / Salve de cire", enUS = "Wicklighter Barrage / Flame Tether" },
+            caster = { frFR = "Kobold allume-mèche / Mande-cire", enUS = "Kobold Flametender / Wax Sculptor" },
+            isBoss = false,
+            action = IM.ACTION.KICK,
+            priority = IM.PRIORITY.CRITICAL,
+            note = {
+                frFR = "Interrompre les lanceurs de cire/flammes et ramasser les bougies dans le noir !",
+                enUS = "Interrupt fire/wax casters and pick up candles in the Darkness!",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
+        },
+        {
+            spellID = nil,
+            fallbackIcon = 136197,
+            fallbackName = { frFR = "Appel des ténèbres / Rugissement", enUS = "Call of the Dark / Terrifying Slam" },
+            caster = { frFR = "Les Ténèbres / Roi Cire", enUS = "The Darkness / The Candle King" },
+            isBoss = true,
+            action = IM.ACTION.STOP,
+            priority = IM.PRIORITY.CRITICAL,
+            note = {
+                frFR = "Roi Cire : casser les statues avec les cibles de Pioche. Les Ténèbres : rallumer la bougie !",
+                enUS = "Candle King: aim targeted throws at Wax Statues. The Darkness: keep the candle lit!",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
+        },
+    },
+})
+
+IM:RegisterInstance({
+    id = "retail_tww_cinderbrew_meadery",
+    flavor = IM.FLAVOR.RETAIL,
+    expansion = IM.EXPANSION.TWW,
+    instanceID = 2661,
+    instanceType = "party",
+    order = 80,
+    name = { frFR = "Hydromellerie de Brassecendre", enUS = "Cinderbrew Meadery" },
+    subtitle = { frFR = "The War Within — Donjon", enUS = "The War Within — Dungeon" },
+    interrupts = {
+        {
+            spellID = nil,
+            fallbackIcon = 135812,
+            fallbackName = { frFR = "Trait de cendre / Flamme de brasier", enUS = "Cinderbolt / Boiling Flames" },
+            caster = { frFR = "Pyromancien de Venture / Chef", enUS = "Venture Co. Pyromancer / Chef" },
+            isBoss = false,
+            action = IM.ACTION.KICK,
+            priority = IM.PRIORITY.CRITICAL,
+            note = {
+                frFR = "Gros dégâts Feu mono-cible & AoE dans la première salle : enchaîner les kicks !",
+                enUS = "Heavy single-target and AoE Fire casts in the first room — chain interrupts!",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
+        },
+        {
+            spellID = nil,
+            fallbackIcon = 135906,
+            fallbackName = { frFR = "Soins au miel / Ébullition", enUS = "Honey Marinade / Bee Venom" },
+            caster = { frFR = "Apiculteur royal / Maître-brasseur Aldryr", enUS = "Royal Jelly / Brewmaster Aldryr" },
+            isBoss = true,
+            action = IM.ACTION.STOP,
+            priority = IM.PRIORITY.HIGH,
+            note = {
+                frFR = "Aldryr : servir les chopes aux clients assoiffés pendant Happy Hour !",
+                enUS = "Aldryr: serve Cinderbrew mugs to Thirsty Patrons during Happy Hour!",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
+        },
+    },
+})
+
+IM:RegisterInstance({
+    id = "retail_tww_operation_floodgate",
+    flavor = IM.FLAVOR.RETAIL,
+    expansion = IM.EXPANSION.TWW,
+    instanceID = 2773,
+    instanceType = "party",
+    order = 90,
+    name = { frFR = "Opération : Écluse", enUS = "Operation: Floodgate" },
+    subtitle = { frFR = "The War Within S2 — Donjon Mythique+", enUS = "The War Within S2 — Mythic+ Dungeon" },
+    interrupts = {
+        {
+            spellID = nil,
+            fallbackIcon = 136048,
+            fallbackName = { frFR = "Décharge / Salve d'étincelles", enUS = "Electro-Shock / Bloodwarp" },
+            caster = { frFR = "Ingénieur sombrefer / Électricien", enUS = "Darkfuse Inspector / Bloodwarper" },
+            isBoss = false,
+            action = IM.ACTION.KICK,
+            priority = IM.PRIORITY.CRITICAL,
+            note = {
+                frFR = "Distorsion de sang / Décharges électriques très punitives sur les packs : kick absolu.",
+                enUS = "Punishing Bloodwarp and Electro-Shock casts on trash packs — kick priority.",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
+        },
+        {
+            spellID = nil,
+            fallbackIcon = 135843,
+            fallbackName = { frFR = "Bouclier mécanique / Soins de réparation", enUS = "Surveyed Repair / Arcane Shield" },
+            caster = { frFR = "Brute mécanique / Géézle", enUS = "Venture Mech / Geezle Gigazap" },
+            isBoss = true,
+            action = IM.ACTION.STOP,
+            priority = IM.PRIORITY.HIGH,
+            note = {
+                frFR = "Contrôler les drones de réparation et couper les rayons électriques.",
+                enUS = "Stop repair bots and manage electrical stun beams cleanly.",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
+        },
+    },
+})
+
+IM:RegisterInstance({
+    id = "retail_tww_ecodome_aldani",
+    flavor = IM.FLAVOR.RETAIL,
+    expansion = IM.EXPANSION.TWW,
+    instanceID = 2830,
+    instanceType = "party",
+    order = 100,
+    name = { frFR = "Éco-dôme Al'dani", enUS = "Eco-Dome Al'dani" },
+    subtitle = { frFR = "The War Within S3 — Donjon Mythique+", enUS = "The War Within S3 — Mythic+ Dungeon" },
+    interrupts = {
+        {
+            spellID = nil,
+            fallbackIcon = 136224,
+            fallbackName = { frFR = "Éruption arcanique / Siphon de mana", enUS = "Arcane Surge / Mana Siphon" },
+            caster = { frFR = "Gardien éthérien / Siphonneur du Vide", enUS = "Wasteland Mystic / Void Siphoner" },
+            isBoss = false,
+            action = IM.ACTION.KICK,
+            priority = IM.PRIORITY.CRITICAL,
+            note = {
+                frFR = "Couper les siphons et explosions d'énergie dans les serres du dôme.",
+                enUS = "Interrupt siphons and Arcane surges across the eco-dome chambers.",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
+        },
+        {
+            spellID = nil,
+            fallbackIcon = 135906,
+            fallbackName = { frFR = "Floraison dévorante / Soins", enUS = "Overgrowth Mending / Pollen Burst" },
+            caster = { frFR = "Botaniste / Dévoreur de faune", enUS = "Overgrown Weaver / Taah'bat" },
+            isBoss = true,
+            action = IM.ACTION.STOP,
+            priority = IM.PRIORITY.UTILITY,
+            note = {
+                frFR = "Interrompre les soins floraux et stun les adds avant la dispersion de spores.",
+                enUS = "Interrupt flora heals and CC adds before spore bursts.",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
+        },
+    },
+})
+
+-- The War Within — Raids (3)
+IM:RegisterInstance({
+    id = "retail_tww_nerubar_palace",
+    flavor = IM.FLAVOR.RETAIL,
+    expansion = IM.EXPANSION.TWW,
+    instanceID = 2657,
+    instanceType = "raid",
+    order = 210,
+    name = { frFR = "Palais des Nérub'ar", enUS = "Nerub-ar Palace" },
+    subtitle = { frFR = "The War Within — Raid (S1)", enUS = "The War Within — Raid (S1)" },
+    interrupts = {
+        {
+            spellID = nil,
+            fallbackIcon = 136197,
+            fallbackName = { frFR = "Salve du Vide / Tissage sombre (Ky'veza & Ansurek)", enUS = "Void Bolt / Dark Acolytes (Ovi'nax & Ansurek)" },
+            caster = { frFR = "Acolytes d'Ovi'nax / Tisseuses de la Reine", enUS = "Blood Parasites / Broodtwister Adds / Ansurek Acolytes" },
+            isBoss = true,
+            action = IM.ACTION.KICK,
+            priority = IM.PRIORITY.CRITICAL,
+            note = {
+                frFR = "Ovi'nax : rotation de kicks dédiée sur les Tisseurs ! Ansurek P2 : kicker les Acolytes sur les plateformes.",
+                enUS = "Ovi'nax: dedicated kick rotation on Worm Casters! Ansurek P2: kick platform Acolytes.",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
+        },
+        {
+            spellID = nil,
+            fallbackIcon = 136042,
+            fallbackName = { frFR = "Parasite de sang / Contrôle des adds", enUS = "Blood Parasite / Add Fixate" },
+            caster = { frFR = "Ovi'nax / Cour soyeuse", enUS = "Broodtwister Ovi'nax / Silken Court" },
+            isBoss = true,
+            action = IM.ACTION.STOP,
+            priority = IM.PRIORITY.HIGH,
+            note = {
+                frFR = "Stun, grip et ralentissements en chaîne sur les parasites avant qu'ils atteignent leur cible.",
+                enUS = "Chain stuns, grips, and roots on Blood Parasites before they reach fixated allies.",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
+        },
+    },
+})
+
+IM:RegisterInstance({
+    id = "retail_tww_liberation_undermine",
+    flavor = IM.FLAVOR.RETAIL,
+    expansion = IM.EXPANSION.TWW,
+    instanceID = 2769,
+    instanceType = "raid",
+    order = 220,
+    name = { frFR = "Libération de Terremine", enUS = "Liberation of Undermine" },
+    subtitle = { frFR = "The War Within — Raid (S2)", enUS = "The War Within — Raid (S2)" },
+    interrupts = {
+        {
+            spellID = nil,
+            fallbackIcon = 135812,
+            fallbackName = { frFR = "Surcharge pyrotechnique / Réparation gobeline", enUS = "Pyro Overload / Goblin Repair" },
+            caster = { frFR = "Techniciens du Cartel / Bandit-manchot", enUS = "One-Armed Bandit / Stix Adds / Gallywix" },
+            isBoss = true,
+            action = IM.ACTION.KICK,
+            priority = IM.PRIORITY.CRITICAL,
+            note = {
+                frFR = "Assigner des kickers sur les ingénieurs/techniciens (Stix, Mug'Zee, Gallywix) pour éviter les wipes.",
+                enUS = "Assign kicks on engineers/helpers (Stix, Mug'Zee, Gallywix) to prevent raid blasts.",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
+        },
+        {
+            spellID = nil,
+            fallbackIcon = 135843,
+            fallbackName = { frFR = "Drones explosifs / Balise magnétique", enUS = "Explosive Bots / Magnetic Coils" },
+            caster = { frFR = "Rik Reverb / Roi du chrome Gallywix", enUS = "Rik Reverb / Chrome King Gallywix" },
+            isBoss = true,
+            action = IM.ACTION.STOP,
+            priority = IM.PRIORITY.HIGH,
+            note = {
+                frFR = "Contrôler et repousser les robots amplificateurs et adds sur Rik Reverb.",
+                enUS = "CC/knockback Amplifier adds and bomb bots cleanly.",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
+        },
+    },
+})
+
+IM:RegisterInstance({
+    id = "retail_tww_manaforge_omega",
+    flavor = IM.FLAVOR.RETAIL,
+    expansion = IM.EXPANSION.TWW,
+    instanceID = 2810,
+    instanceType = "raid",
+    order = 230,
+    name = { frFR = "Manaforge Oméga", enUS = "Manaforge Omega" },
+    subtitle = { frFR = "The War Within — Raid (S3)", enUS = "The War Within — Raid (S3)" },
+    interrupts = {
+        {
+            spellID = nil,
+            fallbackIcon = 136224,
+            fallbackName = { frFR = "Surcharge arcanique / Effondrement du Vide", enUS = "Arcane Overload / Void Collapse" },
+            caster = { frFR = "Lieur de mana / Dimensius", enUS = "Nexus-King Salhadaar / Dimensius Adds" },
+            isBoss = true,
+            action = IM.ACTION.KICK,
+            priority = IM.PRIORITY.CRITICAL,
+            note = {
+                frFR = "Couper les lieurs arcaniques et manifestations du Vide en intermission.",
+                enUS = "Interrupt Arcane binders and Void manifestations during intermissions.",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
+        },
+        {
+            spellID = nil,
+            fallbackIcon = 135906,
+            fallbackName = { frFR = "Infusion de mana / Régénération", enUS = "Mana Infusion / Phase Mending" },
+            caster = { frFR = "Sentinelle de la Manaforge", enUS = "Forgeweaver / Manaforge Sentinel" },
+            isBoss = false,
+            action = IM.ACTION.KICK,
+            priority = IM.PRIORITY.UTILITY,
+            note = {
+                frFR = "Empêcher les sentinelles de recharger les boucliers ou soigner les boss.",
+                enUS = "Prevent sentinels from recharging shields or healing adds.",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
+        },
+    },
+})

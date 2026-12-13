@@ -1,0 +1,54 @@
+## Interface: 120107, 16001
+## Interface-Mainline: 120107
+## Interface-Camelot: 16001
+## Title: InstanceMemo
+## Notes: Tactical dungeon & raid memo (interrupts & stops) for WoW Retail and Forever.
+## Notes-frFR: Pense-bête tactique de donjons et raids (interruptions et contrôles) pour WoW Retail et Forever.
+## Author: Dabeuliou
+## Version: 1.0.0
+## SavedVariables: InstanceMemoDB
+## IconTexture: Interface\Icons\INV_Misc_Note_01
+## OptionalDeps: Titan, LibDataBroker-1.1
+## X-Category: Information
+## Category-enUS: Dungeons & Raids
+## Category-deDE: Dungeons & Schlachtzüge
+## Category-esES: Mazmorras y bandas
+## Category-esMX: Calabozos y bandas
+## Category-frFR: Donjons et raids
+## Category-itIT: Spedizioni e incursioni
+## Category-koKR: 던전 및 공격대
+## Category-ptBR: Masmorras e Raides
+## Category-ruRU: Подземелья и рейды
+## Category-zhCN: 地下城和团队副本
+## Category-zhTW: 地城與團隊
+
+Core\Constants.lua
+Core\Locales.lua
+Core\Compat.lua
+Core\Registry.lua
+Core\JournalFallback.lua
+
+Data\Preview.lua
+Data\Retail\Midnight.lua
+Data\Retail\TheWarWithin.lua
+Data\Retail\Dragonflight.lua
+Data\Retail\Shadowlands.lua
+Data\Retail\BattleForAzeroth.lua
+Data\Retail\Legion.lua
+Data\Retail\WarlordsOfDraenor.lua
+Data\Retail\MistsOfPandaria.lua
+Data\Retail\Cataclysm.lua
+Data\Retail\WrathOfTheLichKing.lua
+Data\Retail\BurningCrusade.lua
+Data\Retail\Classic.lua
+Data\Forever\Dungeons.lua
+Data\Forever\Raids.lua
+
+UI\Theme.lua
+UI\Dropdown.lua
+UI\Row.lua
+UI\MainFrame.lua
+UI\Options.lua
+UI\Broker.lua
+
+Core\Core.lua
