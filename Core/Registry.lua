@@ -118,6 +118,35 @@ local function MatchesSearchQuery(def, lowerQuery)
     return false
 end
 
+local ACCENT_MAP = {
+    ["À"] = "a", ["Á"] = "a", ["Â"] = "a", ["Ã"] = "a", ["Ä"] = "a", ["Å"] = "a",
+    ["à"] = "a", ["á"] = "a", ["â"] = "a", ["ã"] = "a", ["ä"] = "a", ["å"] = "a",
+    ["Æ"] = "ae", ["æ"] = "ae",
+    ["Ç"] = "c", ["ç"] = "c",
+    ["È"] = "e", ["É"] = "e", ["Ê"] = "e", ["Ë"] = "e",
+    ["è"] = "e", ["é"] = "e", ["ê"] = "e", ["ë"] = "e",
+    ["Ì"] = "i", ["Í"] = "i", ["Î"] = "i", ["Ï"] = "i",
+    ["ì"] = "i", ["í"] = "i", ["î"] = "i", ["ï"] = "i",
+    ["Ñ"] = "n", ["ñ"] = "n",
+    ["Ò"] = "o", ["Ó"] = "o", ["Ô"] = "o", ["Õ"] = "o", ["Ö"] = "o", ["Ø"] = "o",
+    ["ò"] = "o", ["ó"] = "o", ["ô"] = "o", ["õ"] = "o", ["ö"] = "o", ["ø"] = "o",
+    ["Œ"] = "oe", ["œ"] = "oe",
+    ["Ù"] = "u", ["Ú"] = "u", ["Û"] = "u", ["Ü"] = "u",
+    ["ù"] = "u", ["ú"] = "u", ["û"] = "u", ["ü"] = "u",
+    ["Ý"] = "y", ["Ÿ"] = "y", ["ý"] = "y", ["ÿ"] = "y",
+    ["’"] = "'",
+}
+
+local function NormalizeSortKey(str)
+    if type(str) ~= "string" or str == "" then
+        return ""
+    end
+    local normalized = str:gsub("[\192-\255][\128-\191]*", function(ch)
+        return ACCENT_MAP[ch] or ch
+    end)
+    return string.lower(normalized)
+end
+
 function IM:GetActiveClientInstances(opts)
     local result = {}
     local activeFlavor = self.ClientFlavor
@@ -163,13 +192,27 @@ function IM:GetActiveClientInstances(opts)
             return expA < expB
         end
 
-        local orderA = a.order or 500
-        local orderB = b.order or 500
-        if orderA ~= orderB then
-            return orderA < orderB
+        local typeA = (a.instanceType == "raid") and 2 or 1
+        local typeB = (b.instanceType == "raid") and 2 or 1
+        if typeA ~= typeB then
+            return typeA < typeB
         end
 
-        return IM.GetLocalized(a.name) < IM.GetLocalized(b.name)
+        if typeA == 2 then
+            local orderA = a.order or 500
+            local orderB = b.order or 500
+            if orderA ~= orderB then
+                return orderA < orderB
+            end
+        end
+
+        local nameA = NormalizeSortKey(IM.GetLocalized(a.name))
+        local nameB = NormalizeSortKey(IM.GetLocalized(b.name))
+        if nameA ~= nameB then
+            return nameA < nameB
+        end
+
+        return tostring(a.id or "") < tostring(b.id or "")
     end)
 
     return result

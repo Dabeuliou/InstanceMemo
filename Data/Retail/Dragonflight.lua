@@ -1,6 +1,6 @@
 local _, IM = ...
 
--- Dragonflight — Dungeons (8; Ruby Life Pools 2521 lives in Midnight.lua)
+-- Dragonflight — Dungeons (9)
 IM:RegisterInstance({
     id = "retail_df_algethar_academy",
     flavor = IM.FLAVOR.RETAIL,
@@ -12,9 +12,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Dragonflight — Donjon", enUS = "Dragonflight — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 396812,
             fallbackIcon = 135906,
-            fallbackName = { frFR = "Trait mystique / Explosion de mana", enUS = "Mystic Blast / Mana Void" },
+            fallbackName = { frFR = "Décharge mystique", enUS = "Mystic Blast" },
             caster = { frFR = "Sceptre animé / Érudit spectral", enUS = "Spectral Invoker / Corrupted Manafiend" },
             isBoss = false,
             action = IM.ACTION.KICK,
@@ -26,9 +26,9 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 388625,
             fallbackIcon = 136042,
-            fallbackName = { frFR = "Éruption de spores / Germination", enUS = "Branch Out / Healing Touch" },
+            fallbackName = { frFR = "Lancer de branche", enUS = "Branch Out" },
             caster = { frFR = "Ancien envahi / Vilenie fouettante", enUS = "Aggravated Skitterfly / Lasher" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -40,9 +40,9 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 377034,
             fallbackIcon = 136121,
-            fallbackName = { frFR = "Bourrasque / Coup de bec", enUS = "Gust / Astral Breath" },
+            fallbackName = { frFR = "Bourrasque accablante", enUS = "Overpowering Gust" },
             caster = { frFR = "Crawth / Aigles gardiens", enUS = "Crawth / Guardian Sentry" },
             isBoss = true,
             action = IM.ACTION.STOP,
@@ -67,9 +67,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Dragonflight — Donjon", enUS = "Dragonflight — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 396376,
             fallbackIcon = 136197,
-            fallbackName = { frFR = "Mortel hurlement / Salve de traits mortels", enUS = "Deathly Shout / Mortifying Volley" },
+            fallbackName = { frFR = "Chant des morts", enUS = "Chant of the Dead" },
             caster = { frFR = "Orateur funeste ukhel / Teera & Maruuk", enUS = "Ukhel Deathspeaker / Soulharvester" },
             isBoss = false,
             action = IM.ACTION.KICK,
@@ -95,9 +95,9 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 384481,
             fallbackIcon = 135906,
-            fallbackName = { frFR = "Cri de ralliement / Cri du clan", enUS = "Rally the Clan / Chant of the Dead" },
+            fallbackName = { frFR = "Ralliement du clan", enUS = "Rally the Clan" },
             caster = { frFR = "Chef de guerre nokhud / Mystique", enUS = "Nokhud Warspear / Batak" },
             isBoss = false,
             action = IM.ACTION.STOP,
@@ -122,9 +122,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Dragonflight — Donjon", enUS = "Dragonflight — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 377488,
             fallbackIcon = 135846,
-            fallbackName = { frFR = "Fureur glaciale / Éclat arcanique", enUS = "Icy Bindings / Waking Bane" },
+            fallbackName = { frFR = "Liens glacials", enUS = "Icy Bindings" },
             caster = { frFR = "Tisseuse des arcanes / Flagelleur", enUS = "Arcane Elemental / Shrieking Whelp" },
             isBoss = false,
             action = IM.ACTION.KICK,
@@ -142,9 +142,9 @@ IM:RegisterInstance({
             },
         },
         {
-            spellID = nil,
+            spellID = 375596,
             fallbackIcon = 136071,
-            fallbackName = { frFR = "Croissance illusoire / Tome invocateur", enUS = "Erratic Growth / Conjure Lasher" },
+            fallbackName = { frFR = "Croissance erratique", enUS = "Erratic Growth" },
             caster = { frFR = "Tome arcanique / Lieur-de-runes", enUS = "Conjured Lasher / Tarasek" },
             isBoss = false,
             action = IM.ACTION.STOP,
@@ -169,9 +169,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Dragonflight — Donjon", enUS = "Dragonflight — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 367500,
             fallbackIcon = 136042,
-            fallbackName = { frFR = "Pourriture desséchante / Éclair putride", enUS = "Withering Contagion / Hideous Cackle" },
+            fallbackName = { frFR = "Rire hideux", enUS = "Hideous Cackle" },
             caster = { frFR = "Sorce-putréfaction / Déchireuse de chair", enUS = "Rotbow Ranger / Bracken Warscourge" },
             isBoss = false,
             action = IM.ACTION.KICK,
@@ -183,9 +183,9 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 373698,
             fallbackIcon = 135906,
-            fallbackName = { frFR = "Toucher de putréfaction / Totem", enUS = "Decay Totem / Touch of Decay" },
+            fallbackName = { frFR = "Toucher de putréfaction", enUS = "Touch of Decay" },
             caster = { frFR = "Chaman fougerobe / Poigne-dents", enUS = "Brackenhide Shaper / Gutshot" },
             isBoss = true,
             action = IM.ACTION.STOP,
@@ -210,9 +210,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Dragonflight — Donjon", enUS = "Dragonflight — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 387431,
             fallbackIcon = 135846,
-            fallbackName = { frFR = "Déluge d'eau / Déferlante aquatique", enUS = "Aqueous Barrier / Tidal Divergence" },
+            fallbackName = { frFR = "Barrière aqueuse", enUS = "Aqueous Barrier" },
             caster = { frFR = "Naga imprégnée / Lieu-eau", enUS = "Infuser Sariya / Dazzling Dragonfly" },
             isBoss = false,
             action = IM.ACTION.KICK,
@@ -224,9 +224,9 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 374045,
             fallbackIcon = 135906,
-            fallbackName = { frFR = "Infusion de confinement / Flash aveuglant", enUS = "Containment Beam / Expulse" },
+            fallbackName = { frFR = "Expulser", enUS = "Expulse" },
             caster = { frFR = "Gardien de Tyr / Garde-flammes", enUS = "Refti Defender / Containment Apparatus" },
             isBoss = false,
             action = IM.ACTION.KICK,
@@ -251,9 +251,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Dragonflight — Donjon", enUS = "Dragonflight — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 378282,
             fallbackIcon = 135812,
-            fallbackName = { frFR = "Déferlante fondue / Trait de lave", enUS = "Molten Core / Lava Bolt" },
+            fallbackName = { frFR = "Noyau fondu", enUS = "Molten Core" },
             caster = { frFR = "Forgeron djaradin / Lanceur qalashi", enUS = "Qalashi Lavamancer / Thaumaturge" },
             isBoss = false,
             action = IM.ACTION.KICK,
@@ -265,9 +265,9 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 377017,
             fallbackIcon = 135906,
-            fallbackName = { frFR = "Armure d'obsidienne / Bouclier", enUS = "Binding Spear / Magma Shield" },
+            fallbackName = { frFR = "Bouclier de magma", enUS = "Magma Shield" },
             caster = { frFR = "Forgemaster Gorek / Qalashi", enUS = "Qalashi Blacksmith / Bonechewer" },
             isBoss = true,
             action = IM.ACTION.STOP,
@@ -292,9 +292,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Dragonflight — Donjon", enUS = "Dragonflight — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 369365,
             fallbackIcon = 136089,
-            fallbackName = { frFR = "Malédiction d'argent / Chaîne de pierre", enUS = "Curse of Stone / Hail of Stone" },
+            fallbackName = { frFR = "Malédiction de pierre", enUS = "Curse of Stone" },
             caster = { frFR = "Trogg / Érudit de pierre / Sentinel Talondras", enUS = "Stonevault Geomancer / Earthen Weaver" },
             isBoss = false,
             action = IM.ACTION.KICK,
@@ -335,28 +335,237 @@ IM:RegisterInstance({
         {
             spellID = nil,
             fallbackIcon = 136224,
-            fallbackName = { frFR = "Salve chronotemporelle / Chronobrise", enUS = "Chronoburst / Time-Lost Volley" },
-            caster = { frFR = "Chronomancien infini / Chronikar", enUS = "Infinite Chronoweaver / Time-Lost Mage" },
+            fallbackName = { frFR = "Chronofonte", enUS = "Chronomelt" },
+            caster = { frFR = "Tisse-chrones infini (Chute de Galakrond)", enUS = "Infinite Chronoweaver (Galakrond's Fall)" },
             isBoss = false,
             action = IM.ACTION.KICK,
             priority = IM.PRIORITY.CRITICAL,
             note = {
-                frFR = "Dégâts d'Arcane et DoT temporels très élevés (dissipation Magie importante).",
-                enUS = "Heavy Arcane damage and temporal DoTs — strict kicks + Magic dispels.",
+                frFR = "Canalisation arcanique (DoT pendant 8 s) qui réduit Hâte et vitesse de 50 % — interrompre ou contrôler immédiatement !",
+                enUS = "Arcane channel (8s DoT) reducing Haste and movement speed by 50% — interrupt or CC immediately!",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
+            roleNotes = {
+                HEALER = {
+                    frFR = "Soigneur : lourds dégâts continus toutes les 0,5 s si non interrompu.",
+                    enUS = "Healer: heavy ticking Arcane damage every 0.5s if missed.",
+                },
+            },
+        },
+        {
+            spellID = nil,
+            fallbackIcon = 136224,
+            fallbackName = { frFR = "Salve de traits infinis", enUS = "Infinite Bolt Volley" },
+            caster = { frFR = "Temps coalescé (Chute de Galakrond)", enUS = "Coalesced Time (Galakrond's Fall)" },
+            isBoss = false,
+            action = IM.ACTION.KICK,
+            priority = IM.PRIORITY.CRITICAL,
+            note = {
+                frFR = "Salve AoE sur tout le groupe avant les Voies temporelles matérialisées — rotation de kicks obligatoire !",
+                enUS = "Heavy party-wide AoE volley before Manifested Timeways — strict interrupt rotation!",
             },
             roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
         },
         {
             spellID = nil,
             fallbackIcon = 135906,
-            fallbackName = { frFR = "Restauration temporelle / Bénédiction", enUS = "Temporal Restoration / Rewind" },
-            caster = { frFR = "Tisse-temps infini / Deios", enUS = "Infinite Timeslicer / Chrono-Lord Deios" },
-            isBoss = true,
-            action = IM.ACTION.KICK,
+            fallbackName = { frFR = "Tranche-temps", enUS = "Temposlice" },
+            caster = { frFR = "Tranche-temps infini (Chute de Galakrond)", enUS = "Infinite Timeslicer (Galakrond's Fall)" },
+            isBoss = false,
+            action = IM.ACTION.STEAL,
             priority = IM.PRIORITY.UTILITY,
             note = {
-                frFR = "Interrompre les soins temporels sur les packs et garder des stops pour les orbes de Deios.",
-                enUS = "Kick temporal heals and stop portal spawns during Deios.",
+                frFR = "Buff Magie (+100 % Hâte en mêlée et +15 % dégâts subis cumulable sur le tank) : Vol de sort, Purge ou stop CC !",
+                enUS = "Magic buff (+100% melee Haste and stacking +15% tank damage taken): Spellsteal, Purge, or hard CC stop!",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
+            roleNotes = {
+                HEALER = {
+                    frFR = "Soigneur : purger le buff Magie (Chaman/Prêtre) si aucun Mage ne le vole.",
+                    enUS = "Healer: purge the Magic buff (Shaman/Priest) if no Mage spellsteals it.",
+                },
+            },
+        },
+        {
+            spellID = nil,
+            fallbackIcon = 132152,
+            fallbackName = { frFR = "Faim implacable", enUS = "Relentless Hunger" },
+            caster = { frFR = "Morceau de chancre / Dragon ressuscité (Chute de Galakrond)", enUS = "Blight Chunk / Risen Dragon (Galakrond's Fall)" },
+            isBoss = false,
+            action = IM.ACTION.PURGE,
+            priority = IM.PRIORITY.CRITICAL,
+            note = {
+                frFR = "Enragement (+50 % dégâts en mêlée pendant 10 s) : Apaiser (Druide/Chasseur/Évocateur/Voleur) immédiatement !",
+                enUS = "Enrage (+50% melee damage for 10s): Soothe immediately (Druid/Hunter/Evoker/Rogue)!",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
+            roleNotes = {
+                TANK = {
+                    frFR = "Tank : gros CD défensif si l'Enragement n'est pas apaisé rapidement.",
+                    enUS = "Tank: use a heavy defensive if the Enrage is not soothed immediately.",
+                },
+            },
+        },
+        {
+            spellID = nil,
+            fallbackIcon = 135846,
+            fallbackName = { frFR = "Salve de traits de poisson", enUS = "Fish Bolt Volley" },
+            caster = { frFR = "Modele-vagues perdu dans le temps (Cime de Murozond)", enUS = "Time-Lost Waveshaper (Murozond's Rise)" },
+            isBoss = false,
+            action = IM.ACTION.KICK,
+            priority = IM.PRIORITY.CRITICAL,
+            note = {
+                frFR = "Salve AoE sur le groupe : couper ou contrôler chaque incantation !",
+                enUS = "Party-wide volley: interrupt or CC every single cast!",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
+        },
+        {
+            spellID = nil,
+            fallbackIcon = 132152,
+            fallbackName = { frFR = "Morsure baveuse", enUS = "Slobbering Bite" },
+            caster = { frFR = "Chasse-marée perdu dans le temps (Cime de Murozond)", enUS = "Time-Lost Tidehunter (Murozond's Rise)" },
+            isBoss = false,
+            action = IM.ACTION.STOP,
+            priority = IM.PRIORITY.HIGH,
+            note = {
+                frFR = "Cible un joueur en mêlée aléatoire : stopper avec un étourdissement ou un contrôle.",
+                enUS = "Targets a random melee player: stop with a stun or incapacitate.",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
+        },
+        {
+            spellID = nil,
+            fallbackIcon = 135906,
+            fallbackName = { frFR = "Déplacement chronoséquentiel", enUS = "Displace Chronosequence" },
+            caster = { frFR = "Maraudeur temporel (Cime de Murozond)", enUS = "Timeline Marauder (Murozond's Rise)" },
+            isBoss = false,
+            action = IM.ACTION.KICK,
+            priority = IM.PRIORITY.HIGH,
+            note = {
+                frFR = "Crée une faille/bouclier si l'incantation aboutit — non purgeable ni volable, à interrompre absolument !",
+                enUS = "Creates a protective rift/shield if cast finishes — NOT purgeable or stealable, must interrupt!",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
+        },
+    },
+})
+
+IM:RegisterInstance({
+    id = "retail_ruby_life_pools",
+    flavor = IM.FLAVOR.RETAIL,
+    expansion = IM.EXPANSION.DF,
+    instanceID = 2521,
+    instanceType = "party",
+    order = 90,
+    name = {
+        frFR = "Bassins de l'Essence rubis",
+        enUS = "Ruby Life Pools",
+    },
+    subtitle = {
+        frFR = "Dragonflight — Donjon",
+        enUS = "Dragonflight — Dungeon",
+    },
+    interrupts = {
+        {
+            spellID = 392451,
+            fallbackName = { frFR = "Éclair de flammes", enUS = "Flashfire" },
+            caster = { frFR = "Canaliseur des flammes", enUS = "Flame Channeler" },
+            isBoss = false,
+            action = IM.ACTION.KICK,
+            priority = IM.PRIORITY.CRITICAL,
+            note = {
+                frFR = "Enflamme un joueur pendant 6 s (AoE Feu à 5 m chaque seconde) et soigne le lanceur de 3 % PV si non interrompu.",
+                enUS = "Ignites a player for 6s (5yd pulsing Fire AoE every second) and heals the caster for 3% HP if not interrupted.",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
+            roleNotes = {
+                HEALER = {
+                    frFR = "Soigneur : gros pic AoE sur tout le groupe si un kick est raté — prévoir un CD.",
+                    enUS = "Healer: massive party-wide spike if missed — keep a healing CD ready.",
+                },
+            },
+        },
+        {
+            spellID = 385536,
+            fallbackName = { frFR = "Danse de flammes", enUS = "Flame Dance" },
+            caster = { frFR = "Danse-flamme primaliste", enUS = "Primalist Flamedancer" },
+            isBoss = false,
+            action = IM.ACTION.STOP,
+            priority = IM.PRIORITY.CRITICAL,
+            note = {
+                frFR = "Canalisation AoE de Feu non interrompable par un kick : étourdir, repousser ou désorienter immédiatement !",
+                enUS = "Uninterruptible Fire AoE channel: stun, knockback, or disorient immediately!",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
+            roleNotes = {
+                HEALER = {
+                    frFR = "Soigneur : lourds dégâts AoE continus tant que le mob n'est pas contrôlé.",
+                    enUS = "Healer: heavy continuous AoE ticks until the mob is stopped.",
+                },
+            },
+        },
+        {
+            spellID = 372743,
+            fallbackName = { frFR = "Bouclier de glace", enUS = "Ice Shield" },
+            caster = { frFR = "Tisse-givre givréclair", enUS = "Flashfrost Chillweaver" },
+            isBoss = false,
+            action = IM.ACTION.STEAL,
+            priority = IM.PRIORITY.UTILITY,
+            note = {
+                frFR = "Bouclier Magie absorbant (cumulable, immunise aux contrôles/kicks) : Vol de sort (Mage), Purge, ou interrompre la canalisation !",
+                enUS = "Stacking Magic absorb shield (grants CC/interrupt immunity): Mage Spellsteal, Purge, or interrupt the channel!",
+            },
+            roles = { IM.ROLE.HEALER, IM.ROLE.DAMAGER },
+            roleNotes = {
+                HEALER = {
+                    frFR = "Soigneur : purger (Chaman/Prêtre) si le bouclier passe sans être volé par un Mage.",
+                    enUS = "Healer: purge off (Shaman/Priest) if the shield completes without a Mage Spellsteal.",
+                },
+            },
+        },
+        {
+            spellID = 373972,
+            fallbackName = { frFR = "Brasier de gloire", enUS = "Blaze of Glory" },
+            caster = { frFR = "Danse-flamme primaliste / Fouette-flamme cendre-vue", enUS = "Primalist Flamedancer / Ashseer Flamelasher" },
+            isBoss = false,
+            action = IM.ACTION.PURGE,
+            priority = IM.PRIORITY.HIGH,
+            note = {
+                frFR = "Tourbillon de flammes / effet à la mort : PURGER le buff pour tuer le mob proprement (ne PAS Voler le sort en Mage !).",
+                enUS = "Flame whirlwind / on-death buff: PURGE it to finish the mob safely early (do NOT Spellsteal as Mage!).",
+            },
+            roles = { IM.ROLE.HEALER, IM.ROLE.DAMAGER },
+            roleNotes = {
+                DAMAGER = {
+                    frFR = "Mage : NE PAS utiliser Vol de sort ici (risque de dégâts mortels) — utiliser Purge/Dissipation uniquement.",
+                    enUS = "Mage: do NOT Spellsteal this buff (dangerous self-effect) — Purge/Dispel Magic only.",
+                },
+            },
+        },
+        {
+            spellID = 372735,
+            fallbackName = { frFR = "Heurt tectonique", enUS = "Tectonic Slam" },
+            caster = { frFR = "Sculpte-terre givréclair", enUS = "Flashfrost Earthshaper" },
+            isBoss = false,
+            action = IM.ACTION.STOP,
+            priority = IM.PRIORITY.CRITICAL,
+            note = {
+                frFR = "Lourds dégâts Nature AoE sur le groupe : stopper avec un étourdissement/CC (ou interrompre).",
+                enUS = "Heavy party-wide Nature AoE slam: stop with a stun/CC (or interrupt).",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
+        },
+        {
+            spellID = 384194,
+            fallbackName = { frFR = "Trait de cendre", enUS = "Cinderbolt" },
+            caster = { frFR = "Tisse-cendre primaliste", enUS = "Primalist Cinderweaver" },
+            isBoss = false,
+            action = IM.ACTION.KICK,
+            priority = IM.PRIORITY.HIGH,
+            note = {
+                frFR = "Gros dégâts mono-cible répétés sur un joueur aléatoire.",
+                enUS = "High repeated single-target Fire damage on random players.",
             },
             roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
         },
@@ -389,9 +598,9 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 375716,
             fallbackIcon = 135846,
-            fallbackName = { frFR = "Trait de glace / Éboulement", enUS = "Frostbolt / Earthen Shards (Kurog & Diurna)" },
+            fallbackName = { frFR = "Barrage de glace", enUS = "Ice Barrage" },
             caster = { frFR = "Adds de Diurna / Kurog", enUS = "Broodkeeper Diurna Adds / Kurog" },
             isBoss = true,
             action = IM.ACTION.STOP,

@@ -88,8 +88,16 @@ local function BuildBrokerTooltip(tooltip)
             local casterPrefix = entry.isBoss and ("|cfffbbf24[" .. L.TAG_BOSS .. "]|r ") or ""
             local leftText = iconTag .. "|cffffffff" .. spellName .. "|r |cff94a3b8— " .. casterPrefix .. caster .. "|r"
 
-            local isStop = (entry.action == IM.ACTION.STOP)
-            local actionTag = isStop and ("|cffc084fc[" .. L.ACTION_STOP .. "]|r") or ("|cff38bdf8[" .. L.ACTION_KICK .. "]|r")
+            local actionTag
+            if entry.action == IM.ACTION.STOP then
+                actionTag = "|cffc084fc[" .. L.ACTION_STOP .. "]|r"
+            elseif entry.action == IM.ACTION.STEAL then
+                actionTag = "|cff22d3ee[" .. L.ACTION_STEAL .. "]|r"
+            elseif entry.action == IM.ACTION.PURGE then
+                actionTag = "|cff34d399[" .. L.ACTION_PURGE .. "]|r"
+            else
+                actionTag = "|cff38bdf8[" .. L.ACTION_KICK .. "]|r"
+            end
             local prioStyle = PRIORITY_STYLE[entry.priority] or PRIORITY_STYLE[IM.PRIORITY.HIGH]
             local prioTag = "|c" .. prioStyle.color .. L[prioStyle.key] .. "|r"
             local rightText = actionTag .. " " .. prioTag

@@ -630,5 +630,45 @@ function IM.UI.CreateDropdown(parent, width)
         CloseMenu()
     end
 
+    function container:ApplyTheme()
+        container:SetBackdropColor(Colors.dropdownBg[1], Colors.dropdownBg[2], Colors.dropdownBg[3], Colors.dropdownBg[4])
+        container:SetBackdropBorderColor(Colors.frameBorder[1], Colors.frameBorder[2], Colors.frameBorder[3], Colors.frameBorder[4])
+        arrow:SetTextColor(Colors.textSecondary[1], Colors.textSecondary[2], Colors.textSecondary[3], 1)
+        label:SetTextColor(Colors.textPrimary[1], Colors.textPrimary[2], Colors.textPrimary[3], 1)
+
+        menu:SetBackdropColor(Colors.dropdownBg[1], Colors.dropdownBg[2], Colors.dropdownBg[3], Colors.dropdownBg[4])
+        menu:SetBackdropBorderColor(Colors.accentTheme[1], Colors.accentTheme[2], Colors.accentTheme[3], 0.92)
+
+        searchBoxBg:SetBackdropColor(Colors.panelBg[1], Colors.panelBg[2], Colors.panelBg[3], Colors.panelBg[4])
+        searchBoxBg:SetBackdropBorderColor(Colors.frameBorder[1], Colors.frameBorder[2], Colors.frameBorder[3], Colors.frameBorder[4])
+        searchClearText:SetTextColor(Colors.textMuted[1], Colors.textMuted[2], Colors.textMuted[3], 1)
+        searchPlaceholder:SetTextColor(Colors.textMuted[1], Colors.textMuted[2], Colors.textMuted[3], 0.85)
+        searchBox:SetTextColor(Colors.textPrimary[1], Colors.textPrimary[2], Colors.textPrimary[3], 1)
+
+        expPicker:SetBackdropColor(Colors.panelBg[1], Colors.panelBg[2], Colors.panelBg[3], Colors.panelBg[4])
+        expPicker:SetBackdropBorderColor(Colors.frameBorder[1], Colors.frameBorder[2], Colors.frameBorder[3], Colors.frameBorder[4])
+        divider:SetColorTexture(Colors.frameBorder[1], Colors.frameBorder[2], Colors.frameBorder[3], 0.65)
+        emptyLabel:SetTextColor(Colors.textMuted[1], Colors.textMuted[2], Colors.textMuted[3], 1)
+
+        for _, hdr in ipairs(headerPool) do
+            hdr.text:SetTextColor(Colors.textAmber[1], Colors.textAmber[2], Colors.textAmber[3], 0.95)
+            hdr.line:SetColorTexture(Colors.frameBorder[1], Colors.frameBorder[2], Colors.frameBorder[3], 0.45)
+        end
+
+        for _, btn in ipairs(itemPool) do
+            btn.typeText:SetTextColor(Colors.textMuted[1], Colors.textMuted[2], Colors.textMuted[3], 1)
+            btn.liveText:SetTextColor(Colors.textGreen[1], Colors.textGreen[2], Colors.textGreen[3], 1)
+            if btn.isSelected then
+                btn:SetBackdropColor(Colors.dropdownSelectedBg[1], Colors.dropdownSelectedBg[2], Colors.dropdownSelectedBg[3], Colors.dropdownSelectedBg[4])
+                btn.nameText:SetTextColor(Colors.textPrimary[1], Colors.textPrimary[2], Colors.textPrimary[3], 1)
+            else
+                btn:SetBackdropColor(0, 0, 0, 0)
+                btn.nameText:SetTextColor(Colors.textSecondary[1], Colors.textSecondary[2], Colors.textSecondary[3], 1)
+            end
+        end
+
+        UpdateFilterVisuals(IM:GetAvailableExpansions())
+    end
+
     return container
 end

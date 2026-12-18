@@ -182,41 +182,83 @@ function IM.GetSafePlayerRole()
     return nil, "NONE"
 end
 
+local spellTooltip = nil
+
+function IM.GetSpellTooltip()
+    if spellTooltip then
+        return spellTooltip
+    end
+    if type(CreateFrame) == "function" and UIParent then
+        local ok, tip = pcall(CreateFrame, "GameTooltip", "InstanceMemoSpellTooltip", UIParent, "GameTooltipTemplate")
+        if ok and tip then
+            if tip.SetFrameStrata then
+                tip:SetFrameStrata("TOOLTIP")
+            end
+            if tip.SetClampedToScreen then
+                tip:SetClampedToScreen(true)
+            end
+            spellTooltip = tip
+            return spellTooltip
+        end
+    end
+    return GameTooltip
+end
+
+function IM.IsSpellTooltipOwnedBy(owner)
+    local tip = spellTooltip or GameTooltip
+    if not tip or not owner then
+        return false
+    end
+    return tip:IsShown() and tip:GetOwner() == owner
+end
+
 function IM.ShowSpellTooltip(owner, entry, activeRole)
     if IM.db and IM.db.showTooltips == false then
         return
     end
-    if not GameTooltip or not owner or not entry then
+    local tip = IM.GetSpellTooltip()
+    if not tip or not owner or not entry then
         return
     end
 
-    GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
-    GameTooltip:ClearLines()
+    if tip ~= GameTooltip and GameTooltip and GameTooltip:IsShown() then
+        GameTooltip:Hide()
+    end
+
+    tip:SetOwner(owner, "ANCHOR_RIGHT")
+    tip:ClearLines()
 
     if type(entry.spellID) == "number" and entry.spellID > 0 then
-        pcall(GameTooltip.SetSpellByID, GameTooltip, entry.spellID)
+        pcall(tip.SetSpellByID, tip, entry.spellID)
     end
 
-    if GameTooltip:NumLines() == 0 then
+    if tip:NumLines() == 0 then
         local spellName = IM.GetSpellDisplayInfo(entry.spellID, entry.fallbackName, entry.fallbackIcon)
-        GameTooltip:SetText(spellName, 1, 1, 1)
+        tip:SetText(spellName, 1, 1, 1)
     end
 
-    GameTooltip:AddLine(" ")
-    GameTooltip:AddLine(IM.L.TOOLTIP_HEADER, 0.22, 0.74, 0.97)
+    tip:AddLine(" ")
+    tip:AddLine(IM.L.TOOLTIP_HEADER, 0.22, 0.74, 0.97)
 
     local casterText = IM.GetLocalized(entry.caster)
     if entry.isBoss then
         casterText = casterText .. " (" .. IM.L.TAG_BOSS .. ")"
     end
-    GameTooltip:AddLine(string.format(IM.L.TOOLTIP_CASTER, casterText), 0.90, 0.90, 0.92, true)
+    tip:AddLine(string.format(IM.L.TOOLTIP_CASTER, casterText), 0.90, 0.90, 0.92, true)
 
-    local actionDesc = (entry.action == IM.ACTION.STOP) and IM.L.ACTION_STOP_DESC or IM.L.ACTION_KICK_DESC
+    local actionDesc = IM.L.ACTION_KICK_DESC
+    local ar, ag, ab = 0.22, 0.74, 0.97
     if entry.action == IM.ACTION.STOP then
-        GameTooltip:AddLine(string.format(IM.L.TOOLTIP_ACTION, actionDesc), 0.75, 0.52, 0.99, true)
-    else
-        GameTooltip:AddLine(string.format(IM.L.TOOLTIP_ACTION, actionDesc), 0.22, 0.74, 0.97, true)
+        actionDesc = IM.L.ACTION_STOP_DESC
+        ar, ag, ab = 0.75, 0.52, 0.99
+    elseif entry.action == IM.ACTION.STEAL then
+        actionDesc = IM.L.ACTION_STEAL_DESC
+        ar, ag, ab = 0.13, 0.83, 0.93
+    elseif entry.action == IM.ACTION.PURGE then
+        actionDesc = IM.L.ACTION_PURGE_DESC
+        ar, ag, ab = 0.20, 0.84, 0.62
     end
+    tip:AddLine(string.format(IM.L.TOOLTIP_ACTION, actionDesc), ar, ag, ab, true)
 
     local prioLabel = IM.L.PRIO_HIGH_FULL
     local pr, pg, pb = 0.98, 0.57, 0.24
@@ -227,11 +269,11 @@ function IM.ShowSpellTooltip(owner, entry, activeRole)
         prioLabel = IM.L.PRIO_UTILITY_FULL
         pr, pg, pb = 0.98, 0.80, 0.15
     end
-    GameTooltip:AddLine(string.format(IM.L.TOOLTIP_PRIORITY, prioLabel), pr, pg, pb, true)
+    tip:AddLine(string.format(IM.L.TOOLTIP_PRIORITY, prioLabel), pr, pg, pb, true)
 
     local noteText = (IM.GetEntryNote and IM:GetEntryNote(entry, activeRole)) or IM.GetLocalized(entry.note)
     if noteText ~= "" then
-        GameTooltip:AddLine(string.format(IM.L.TOOLTIP_NOTE, noteText), 0.75, 0.78, 0.84, true)
+        tip:AddLine(string.format(IM.L.TOOLTIP_NOTE, noteText), 0.75, 0.78, 0.84, true)
     end
 
     if type(entry.roles) == "table" and #entry.roles > 0 and IM.GetRoleLabel then
@@ -239,18 +281,20 @@ function IM.ShowSpellTooltip(owner, entry, activeRole)
         for _, r in ipairs(entry.roles) do
             table.insert(roleNames, IM:GetRoleLabel(r, true))
         end
-        GameTooltip:AddLine(string.format(IM.L.TOOLTIP_ROLES, table.concat(roleNames, ", ")), 0.72, 0.76, 0.83, true)
+        tip:AddLine(string.format(IM.L.TOOLTIP_ROLES, table.concat(roleNames, ", ")), 0.72, 0.76, 0.83, true)
     end
 
     if type(entry.spellID) == "number" and entry.spellID > 0 then
-        GameTooltip:AddLine(string.format(IM.L.TOOLTIP_SPELL_ID, entry.spellID), 0.52, 0.56, 0.63)
+        tip:AddLine(string.format(IM.L.TOOLTIP_SPELL_ID, entry.spellID), 0.52, 0.56, 0.63)
     end
 
-    GameTooltip:Show()
+    tip:Show()
 end
 
 function IM.HideSpellTooltip()
-    if GameTooltip then
+    if spellTooltip then
+        spellTooltip:Hide()
+    elseif GameTooltip then
         GameTooltip:Hide()
     end
 end

@@ -228,15 +228,45 @@ local function BuildMainFrame()
         end
     end)
 
-    f:HookScript("OnHide", FinishResize)
+    f:HookScript("OnHide", function()
+        FinishResize()
+        if IM.HideSpellTooltip then
+            IM.HideSpellTooltip()
+        end
+    end)
+
+    local corners = {}
+    local cornerSpecs = {
+        { "TOPLEFT", 1, -1, 10, 2 },
+        { "TOPLEFT", 1, -1, 2, 10 },
+        { "TOPRIGHT", -1, -1, 10, 2 },
+        { "TOPRIGHT", -1, -1, 2, 10 },
+        { "BOTTOMLEFT", 1, 1, 10, 2 },
+        { "BOTTOMLEFT", 1, 1, 2, 10 },
+        { "BOTTOMRIGHT", -1, 1, 10, 2 },
+        { "BOTTOMRIGHT", -1, 1, 2, 10 },
+    }
+    for _, spec in ipairs(cornerSpecs) do
+        local tex = f:CreateTexture(nil, "OVERLAY")
+        tex:SetPoint(spec[1], f, spec[1], spec[2], spec[3])
+        tex:SetSize(spec[4], spec[5])
+        tex:SetColorTexture(Colors.cornerAccent[1], Colors.cornerAccent[2], Colors.cornerAccent[3], Colors.cornerAccent[4] or 0.95)
+        table.insert(corners, tex)
+    end
+    uiRefs.corners = corners
 
     -- Header bar (always visible, acts as compact bar when collapsed)
     local header = CreateFrame("Frame", nil, f, "BackdropTemplate")
     header:SetHeight(HEADER_HEIGHT)
     header:SetPoint("TOPLEFT", f, "TOPLEFT", 1, -1)
     header:SetPoint("TOPRIGHT", f, "TOPRIGHT", -1, -1)
-    IM.Theme.ApplyBackdrop(header, Colors.headerBg, { 0, 0, 0, 0 }, 0)
+    IM.Theme.ApplyBackdrop(header, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, 0)
     uiRefs.header = header
+
+    local headerGrad = header:CreateTexture(nil, "BACKGROUND")
+    headerGrad:SetAllPoints(header)
+    headerGrad:SetColorTexture(1, 1, 1, 1)
+    uiRefs.headerGrad = headerGrad
 
     local headerDivider = header:CreateTexture(nil, "ARTWORK")
     headerDivider:SetHeight(1)
@@ -291,22 +321,33 @@ local function BuildMainFrame()
     local flavorPill = CreateFrame("Frame", nil, header, "BackdropTemplate")
     flavorPill:SetSize(48, 16)
     flavorPill:SetPoint("RIGHT", optionsBtn, "LEFT", -6, 0)
-    IM.Theme.ApplyBackdrop(flavorPill, Colors.panelBg, Colors.frameBorder, 1)
+    IM.Theme.ApplyBackdrop(flavorPill, Colors.pillBg, Colors.pillBorder, 1)
     uiRefs.flavorPill = flavorPill
 
     local flavorText = flavorPill:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     flavorText:SetPoint("CENTER", flavorPill, "CENTER", 0, 0)
     flavorText:SetText(IM.GetFlavorLabel())
-    flavorText:SetTextColor(Colors.accentBlue[1], Colors.accentBlue[2], Colors.accentBlue[3], 1)
+    flavorText:SetTextColor(Colors.pillText[1], Colors.pillText[2], Colors.pillText[3], 1)
     uiRefs.flavorText = flavorText
 
+    local medallion = CreateFrame("Frame", nil, header, "BackdropTemplate")
+    medallion:SetSize(18, 18)
+    medallion:SetPoint("LEFT", header, "LEFT", 7, 0)
+    IM.Theme.ApplyBackdrop(medallion, { 0, 0, 0, 1 }, Colors.cornerAccent, 1)
+    medallion.icon = medallion:CreateTexture(nil, "ARTWORK")
+    medallion.icon:SetPoint("TOPLEFT", medallion, "TOPLEFT", 1, -1)
+    medallion.icon:SetPoint("BOTTOMRIGHT", medallion, "BOTTOMRIGHT", -1, 1)
+    medallion.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+    medallion.icon:SetTexture("Interface\\Icons\\INV_Misc_Note_01")
+    uiRefs.medallion = medallion
+
     local titleText = header:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    titleText:SetPoint("LEFT", header, "LEFT", 9, 0)
+    titleText:SetPoint("LEFT", medallion, "RIGHT", 6, 0)
     titleText:SetPoint("RIGHT", flavorPill, "LEFT", -6, 0)
     titleText:SetJustifyH("LEFT")
     titleText:SetWordWrap(false)
     titleText:SetText(IM.L.ADDON_TITLE)
-    titleText:SetTextColor(Colors.textPrimary[1], Colors.textPrimary[2], Colors.textPrimary[3], 1)
+    titleText:SetTextColor(Colors.titleText[1], Colors.titleText[2], Colors.titleText[3], 1)
     uiRefs.titleText = titleText
 
     -- Body container (hidden when collapsed)
@@ -411,23 +452,34 @@ local function BuildMainFrame()
     uiRefs.legendBar = legendBar
 
     local kickTag = legendBar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    kickTag:SetPoint("LEFT", legendBar, "LEFT", 7, 0)
+    kickTag:SetPoint("LEFT", legendBar, "LEFT", 5, 0)
     kickTag:SetText("[" .. IM.L.LEGEND_KICK .. "]")
     kickTag:SetTextColor(Colors.accentBlue[1], Colors.accentBlue[2], Colors.accentBlue[3], 1)
 
     local stopTag = legendBar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    stopTag:SetPoint("LEFT", kickTag, "RIGHT", 6, 0)
+    stopTag:SetPoint("LEFT", kickTag, "RIGHT", 4, 0)
     stopTag:SetText("[" .. IM.L.LEGEND_STOP .. "]")
     stopTag:SetTextColor(Colors.accentViolet[1], Colors.accentViolet[2], Colors.accentViolet[3], 1)
 
+    local stealTag = legendBar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    stealTag:SetPoint("LEFT", stopTag, "RIGHT", 4, 0)
+    stealTag:SetText("[" .. IM.L.LEGEND_STEAL .. "]")
+    stealTag:SetTextColor(Colors.accentCyan[1], Colors.accentCyan[2], Colors.accentCyan[3], 1)
+
+    local purgeTag = legendBar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    purgeTag:SetPoint("LEFT", stealTag, "RIGHT", 4, 0)
+    purgeTag:SetText("[" .. IM.L.LEGEND_PURGE .. "]")
+    purgeTag:SetTextColor(Colors.accentTeal[1], Colors.accentTeal[2], Colors.accentTeal[3], 1)
+
     local dotCrit, lblCrit = CreateLegendDot(legendBar, Colors.accentRed, IM.L.LEGEND_CRITICAL)
-    dotCrit:SetPoint("LEFT", stopTag, "RIGHT", 12, 0)
+    dotCrit:SetPoint("LEFT", purgeTag, "RIGHT", 8, 0)
 
     local dotUtil, lblUtil = CreateLegendDot(legendBar, Colors.accentYellow, IM.L.LEGEND_UTILITY)
-    dotUtil:SetPoint("LEFT", lblCrit, "RIGHT", 9, 0)
+    dotUtil:SetPoint("LEFT", lblCrit, "RIGHT", 6, 0)
 
-    local dotHigh, _ = CreateLegendDot(legendBar, Colors.accentOrange, IM.L.LEGEND_HIGH)
-    dotHigh:SetPoint("LEFT", lblUtil, "RIGHT", 9, 0)
+    local dotHigh, lblHigh = CreateLegendDot(legendBar, Colors.accentOrange, IM.L.LEGEND_HIGH)
+    dotHigh:SetPoint("LEFT", lblUtil, "RIGHT", 6, 0)
+    uiRefs.legendLabels = { lblCrit, lblUtil, lblHigh }
 
     -- Footer bar
     local footer = CreateFrame("Frame", nil, body)
@@ -445,6 +497,7 @@ local function BuildMainFrame()
     hintText:SetPoint("RIGHT", footer, "RIGHT", -18, 0)
     hintText:SetText(IM.L.FOOTER_HINT)
     hintText:SetTextColor(Colors.textMuted[1], Colors.textMuted[2], Colors.textMuted[3], 1)
+    uiRefs.hintText = hintText
 
     local resizeGrip = CreateFrame("Button", nil, body)
     resizeGrip:SetSize(16, 16)
@@ -536,8 +589,12 @@ function IM.UI:Init()
     if mainFrame then
         return
     end
+    if IM.Theme and IM.Theme.ApplyPreset then
+        IM.Theme.ApplyPreset((IM.db and IM.db.theme) or IM.DEFAULTS.theme)
+    end
     mainFrame = BuildMainFrame()
     self:RestorePosition()
+    self:ApplyTheme()
     self:ApplyState()
     self:Refresh()
 end
@@ -575,7 +632,125 @@ function IM.UI:GetCurrentBgAlpha()
         return 0.95
     end
     local pct = IM.db.compactMode and IM.db.compactBgAlpha or IM.db.bgAlpha
-    return math.max(0.15, math.min(1.0, (pct or 95) / 100))
+    return math.max(0.0, math.min(1.0, (pct ~= nil and pct or 95) / 100))
+end
+
+local function ApplyHeaderGradient(bgAlpha)
+    local grad = uiRefs.headerGrad
+    if not grad then
+        return
+    end
+    local Colors = IM.Theme.Colors
+    local top = Colors.headerGradTop or Colors.headerBg
+    local bot = Colors.headerGradBottom or Colors.headerBg
+    local alpha = math.max(0.0, math.min(1.0, bgAlpha ~= nil and bgAlpha or 1))
+    grad:SetColorTexture(1, 1, 1, 1)
+    local ok = false
+    if type(CreateColor) == "function" and type(grad.SetGradient) == "function" then
+        ok = pcall(grad.SetGradient, grad, "VERTICAL", CreateColor(bot[1], bot[2], bot[3], alpha), CreateColor(top[1], top[2], top[3], alpha))
+    end
+    if not ok then
+        grad:SetColorTexture(top[1], top[2], top[3], alpha)
+    end
+end
+
+function IM.UI:ApplyTheme()
+    if not mainFrame then
+        return
+    end
+    local Colors = IM.Theme.Colors
+    local bgAlpha = self:GetCurrentBgAlpha()
+
+    mainFrame:SetBackdropColor(Colors.frameBg[1], Colors.frameBg[2], Colors.frameBg[3], bgAlpha)
+    mainFrame:SetBackdropBorderColor(Colors.frameBorder[1], Colors.frameBorder[2], Colors.frameBorder[3], (Colors.frameBorder[4] or 0.95) * bgAlpha)
+
+    ApplyHeaderGradient(bgAlpha)
+    if uiRefs.headerDivider then
+        uiRefs.headerDivider:SetColorTexture(Colors.frameBorder[1], Colors.frameBorder[2], Colors.frameBorder[3], 0.90 * bgAlpha)
+    end
+
+    if uiRefs.corners then
+        local showCorners = IM.Theme.ActiveOrnate and true or false
+        for _, tex in ipairs(uiRefs.corners) do
+            if showCorners then
+                tex:SetColorTexture(Colors.cornerAccent[1], Colors.cornerAccent[2], Colors.cornerAccent[3], (Colors.cornerAccent[4] or 0.95) * bgAlpha)
+                tex:Show()
+            else
+                tex:Hide()
+            end
+        end
+    end
+
+    if uiRefs.medallion then
+        uiRefs.medallion:SetBackdropBorderColor(Colors.cornerAccent[1], Colors.cornerAccent[2], Colors.cornerAccent[3], 0.95)
+    end
+    if uiRefs.titleText then
+        uiRefs.titleText:SetTextColor(Colors.titleText[1], Colors.titleText[2], Colors.titleText[3], 1)
+    end
+    if uiRefs.flavorPill then
+        uiRefs.flavorPill:SetBackdropColor(Colors.pillBg[1], Colors.pillBg[2], Colors.pillBg[3], (Colors.pillBg[4] or 0.80) * math.max(0.25, bgAlpha))
+        uiRefs.flavorPill:SetBackdropBorderColor(Colors.pillBorder[1], Colors.pillBorder[2], Colors.pillBorder[3], (Colors.pillBorder[4] or 0.75) * math.max(0.25, bgAlpha))
+    end
+    if uiRefs.flavorText then
+        uiRefs.flavorText:SetTextColor(Colors.pillText[1], Colors.pillText[2], Colors.pillText[3], 1)
+    end
+
+    for _, btn in ipairs({ uiRefs.optionsBtn, uiRefs.compactBtn, uiRefs.collapseBtn, uiRefs.lockBtn, uiRefs.closeBtn }) do
+        if btn then
+            btn:SetBackdropColor(Colors.buttonBg[1], Colors.buttonBg[2], Colors.buttonBg[3], Colors.buttonBg[4])
+            btn:SetBackdropBorderColor(Colors.frameBorder[1], Colors.frameBorder[2], Colors.frameBorder[3], Colors.frameBorder[4])
+            if btn.text then
+                btn.text:SetTextColor(Colors.textPrimary[1], Colors.textPrimary[2], Colors.textPrimary[3], 1)
+            end
+        end
+    end
+
+    if uiRefs.legendBar then
+        uiRefs.legendBar:SetBackdropColor(Colors.panelBg[1], Colors.panelBg[2], Colors.panelBg[3], (Colors.panelBg[4] or 0.95) * bgAlpha)
+        uiRefs.legendBar:SetBackdropBorderColor(Colors.rowBorder[1], Colors.rowBorder[2], Colors.rowBorder[3], (Colors.rowBorder[4] or 0.70) * bgAlpha)
+    end
+    if uiRefs.legendLabels then
+        for _, lbl in ipairs(uiRefs.legendLabels) do
+            lbl:SetTextColor(Colors.textMuted[1], Colors.textMuted[2], Colors.textMuted[3], 1)
+        end
+    end
+    if uiRefs.countText then
+        uiRefs.countText:SetTextColor(Colors.textMuted[1], Colors.textMuted[2], Colors.textMuted[3], 1)
+    end
+    if uiRefs.hintText then
+        uiRefs.hintText:SetTextColor(Colors.textMuted[1], Colors.textMuted[2], Colors.textMuted[3], 1)
+    end
+    if uiRefs.scrollTrack then
+        uiRefs.scrollTrack:SetBackdropColor(Colors.panelBg[1], Colors.panelBg[2], Colors.panelBg[3], 0.90 * bgAlpha)
+    end
+    if uiRefs.scrollThumb then
+        uiRefs.scrollThumb:SetColorTexture(Colors.accentTheme[1], Colors.accentTheme[2], Colors.accentTheme[3], 0.72)
+    end
+    if uiRefs.emptyText then
+        uiRefs.emptyText:SetTextColor(Colors.textMuted[1], Colors.textMuted[2], Colors.textMuted[3], 1)
+    end
+    if uiRefs.dropdown and uiRefs.dropdown.ApplyTheme then
+        uiRefs.dropdown:ApplyTheme()
+    end
+
+    self:UpdateRoleButtons()
+
+    for _, row in ipairs(rowPool) do
+        if row.ApplyTheme then
+            row:ApplyTheme()
+        end
+    end
+end
+
+function IM.UI:SetTheme(themeKey)
+    local applied = IM.Theme.ApplyPreset(themeKey)
+    if IM.db then
+        IM.db.theme = applied
+    end
+    self:ApplyTheme()
+    self:ApplyState()
+    self:Refresh()
+    return applied
 end
 
 function IM.UI:ResetPosition()
@@ -596,6 +771,7 @@ function IM.UI:ResetPosition()
     IM.db.compactBgAlpha = IM.DEFAULTS.compactBgAlpha
     IM.db.frameAlpha = IM.DEFAULTS.frameAlpha
     IM.db.scale = IM.DEFAULTS.scale
+    IM.db.theme = IM.DEFAULTS.theme
     IM.db.showTooltips = IM.DEFAULTS.showTooltips
     IM.db.autoFullOutside = IM.DEFAULTS.autoFullOutside
     IM.db.autoRoleInInstance = IM.DEFAULTS.autoRoleInInstance
@@ -605,7 +781,11 @@ function IM.UI:ResetPosition()
     IM.db.locked = false
     IM.db.collapsed = false
     IM.db.visible = true
+    if IM.Theme and IM.Theme.ApplyPreset then
+        IM.Theme.ApplyPreset(IM.db.theme)
+    end
     self:RestorePosition()
+    self:ApplyTheme()
     self:ApplyState()
     self:Refresh()
 end
@@ -668,6 +848,9 @@ function IM.UI:UpdateHeaderTitle()
     if collapsed and def then
         uiRefs.titleText:SetText(IM.L.ADDON_TITLE .. " — " .. IM.GetLocalized(def.name))
         uiRefs.flavorPill:Hide()
+        if uiRefs.medallion then
+            uiRefs.medallion:Hide()
+        end
         if uiRefs.optionsBtn then
             uiRefs.optionsBtn:Hide()
         end
@@ -682,6 +865,9 @@ function IM.UI:UpdateHeaderTitle()
         end
         uiRefs.titleText:SetText(label)
         uiRefs.flavorPill:Hide()
+        if uiRefs.medallion then
+            uiRefs.medallion:Hide()
+        end
         if uiRefs.optionsBtn then
             uiRefs.optionsBtn:Hide()
         end
@@ -691,14 +877,27 @@ function IM.UI:UpdateHeaderTitle()
     else
         uiRefs.titleText:SetText(IM.L.ADDON_TITLE)
         uiRefs.flavorPill:Show()
+        if uiRefs.medallion then
+            uiRefs.medallion:Show()
+        end
         if uiRefs.optionsBtn then
             uiRefs.optionsBtn:Show()
         end
         uiRefs.titleText:ClearAllPoints()
-        uiRefs.titleText:SetPoint("LEFT", uiRefs.titleText:GetParent(), "LEFT", 9, 0)
+        if uiRefs.medallion then
+            uiRefs.titleText:SetPoint("LEFT", uiRefs.medallion, "RIGHT", 6, 0)
+        else
+            uiRefs.titleText:SetPoint("LEFT", uiRefs.titleText:GetParent(), "LEFT", 9, 0)
+        end
         uiRefs.titleText:SetPoint("RIGHT", uiRefs.flavorPill, "LEFT", -6, 0)
     end
 end
+
+local ROLE_INLINE_ICONS = {
+    TANK = "|TInterface\\Icons\\INV_Shield_06:11:11:0:0:64:64:6:58:6:58|t ",
+    HEALER = "|TInterface\\Icons\\Spell_Holy_FlashHeal:11:11:0:0:64:64:6:58:6:58|t ",
+    DAMAGER = "|TInterface\\Icons\\INV_Sword_04:11:11:0:0:64:64:6:58:6:58|t ",
+}
 
 function IM.UI:UpdateRoleButtons()
     if not uiRefs.roleButtons then
@@ -708,21 +907,28 @@ function IM.UI:UpdateRoleButtons()
     local roleMode = (IM.db and IM.db.roleMode) or IM.ROLE_MODE.AUTO
     local manualRole = (IM.db and IM.db.roleFilter) or IM.ROLE.ALL
     local detectedRole = IM.state and IM.state.detectedRole or nil
+    local showIcons = ((mainFrame and mainFrame:GetWidth()) or DEFAULT_WIDTH) >= 345
 
     for _, btn in ipairs(uiRefs.roleButtons) do
         local key = btn.roleKey
         local rTheme = IM.Theme.Role[key]
         local isSelected = (roleMode == IM.ROLE_MODE.AUTO and key == "AUTO")
             or (roleMode == IM.ROLE_MODE.MANUAL and key == manualRole)
-        local isAutoDetected = (roleMode == IM.ROLE_MODE.AUTO and detectedRole ~= nil and key == detectedRole)
+
+        if key == "AUTO" then
+            if detectedRole and IM.GetRoleLabel then
+                btn.text:SetText(IM.L.ROLE_AUTO .. " (" .. IM:GetRoleLabel(detectedRole, false) .. ")")
+            else
+                btn.text:SetText(IM.L.ROLE_AUTO)
+            end
+        else
+            local iconPrefix = (showIcons and ROLE_INLINE_ICONS[key]) or ""
+            btn.text:SetText(iconPrefix .. IM.L[rTheme.labelKey])
+        end
 
         if isSelected then
             btn:SetBackdropColor(rTheme.activeBg[1], rTheme.activeBg[2], rTheme.activeBg[3], rTheme.activeBg[4])
             btn:SetBackdropBorderColor(rTheme.activeBorder[1], rTheme.activeBorder[2], rTheme.activeBorder[3], rTheme.activeBorder[4])
-            btn.text:SetTextColor(rTheme.color[1], rTheme.color[2], rTheme.color[3], 1)
-        elseif isAutoDetected then
-            btn:SetBackdropColor(Colors.buttonBg[1], Colors.buttonBg[2], Colors.buttonBg[3], Colors.buttonBg[4])
-            btn:SetBackdropBorderColor(rTheme.detectedBorder[1], rTheme.detectedBorder[2], rTheme.detectedBorder[3], rTheme.detectedBorder[4])
             btn.text:SetTextColor(rTheme.color[1], rTheme.color[2], rTheme.color[3], 1)
         else
             btn:SetBackdropColor(Colors.buttonBg[1], Colors.buttonBg[2], Colors.buttonBg[3], Colors.buttonBg[4])
@@ -754,17 +960,19 @@ function IM.UI:Relayout(resetScroll)
         if uiRefs.roleBar and uiRefs.roleButtons and #uiRefs.roleButtons > 0 then
             local count = #uiRefs.roleButtons
             local gap = 4
+            local autoBonus = 18
             local totalW = math.max(200, currentWidth - 18)
-            local btnW = math.floor((totalW - gap * (count - 1)) / count)
-            local extra = totalW - (btnW * count + gap * (count - 1))
+            local baseW = math.floor((totalW - gap * (count - 1) - autoBonus) / count)
+            local extra = totalW - (baseW * count + autoBonus + gap * (count - 1))
             local xOffset = 0
             for idx, btn in ipairs(uiRefs.roleButtons) do
-                local w = btnW + (idx <= extra and 1 or 0)
+                local w = baseW + (idx == 1 and autoBonus or 0) + (idx <= extra and 1 or 0)
                 btn:SetWidth(w)
                 btn:ClearAllPoints()
                 btn:SetPoint("TOPLEFT", uiRefs.roleBar, "TOPLEFT", xOffset, 0)
                 xOffset = xOffset + w + gap
             end
+            self:UpdateRoleButtons()
         end
     end
 
@@ -837,16 +1045,33 @@ function IM.UI:ApplyState()
         end
     end
 
-    local frameAlpha = math.max(0.3, math.min(1.0, (IM.db.frameAlpha or 100) / 100))
+    local frameAlpha = math.max(0.10, math.min(1.0, (IM.db.frameAlpha ~= nil and IM.db.frameAlpha or 100) / 100))
     mainFrame:SetAlpha(frameAlpha)
 
     local bgAlpha = self:GetCurrentBgAlpha()
     mainFrame:SetBackdropColor(Colors.frameBg[1], Colors.frameBg[2], Colors.frameBg[3], bgAlpha)
-    if uiRefs.header then
-        uiRefs.header:SetBackdropColor(Colors.headerBg[1], Colors.headerBg[2], Colors.headerBg[3], math.min(1.0, bgAlpha + 0.06))
+    mainFrame:SetBackdropBorderColor(Colors.frameBorder[1], Colors.frameBorder[2], Colors.frameBorder[3], (Colors.frameBorder[4] or 0.95) * bgAlpha)
+    ApplyHeaderGradient(bgAlpha)
+    if uiRefs.headerDivider then
+        uiRefs.headerDivider:SetColorTexture(Colors.frameBorder[1], Colors.frameBorder[2], Colors.frameBorder[3], 0.90 * bgAlpha)
+    end
+    if uiRefs.corners then
+        local showCorners = IM.Theme.ActiveOrnate and true or false
+        for _, tex in ipairs(uiRefs.corners) do
+            if showCorners then
+                tex:SetColorTexture(Colors.cornerAccent[1], Colors.cornerAccent[2], Colors.cornerAccent[3], (Colors.cornerAccent[4] or 0.95) * bgAlpha)
+                tex:Show()
+            else
+                tex:Hide()
+            end
+        end
     end
     if uiRefs.legendBar then
-        uiRefs.legendBar:SetBackdropColor(Colors.panelBg[1], Colors.panelBg[2], Colors.panelBg[3], bgAlpha)
+        uiRefs.legendBar:SetBackdropColor(Colors.panelBg[1], Colors.panelBg[2], Colors.panelBg[3], (Colors.panelBg[4] or 0.95) * bgAlpha)
+        uiRefs.legendBar:SetBackdropBorderColor(Colors.rowBorder[1], Colors.rowBorder[2], Colors.rowBorder[3], (Colors.rowBorder[4] or 0.70) * bgAlpha)
+    end
+    if uiRefs.scrollTrack then
+        uiRefs.scrollTrack:SetBackdropColor(Colors.panelBg[1], Colors.panelBg[2], Colors.panelBg[3], 0.90 * bgAlpha)
     end
     for _, row in ipairs(activeRows) do
         if row.ApplyOpacity then
@@ -978,6 +1203,9 @@ function IM.UI:RefreshSpellByID(spellID)
     for _, row in ipairs(activeRows) do
         if row:IsShown() and row.entry and row.entry.spellID == spellID then
             row:RefreshSpellDisplay()
+            if IM.IsSpellTooltipOwnedBy and IM.IsSpellTooltipOwnedBy(row) then
+                IM.ShowSpellTooltip(row, row.entry, row.activeRole)
+            end
         end
     end
 end

@@ -12,9 +12,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Mists of Pandaria — Donjon", enUS = "Mists of Pandaria — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 397888,
             fallbackIcon = 135846,
-            fallbackName = { frFR = "Explosion hydrique / Courant purifiant", enUS = "Hydrolance / Tidal Burst" },
+            fallbackName = { frFR = "Hydrolance", enUS = "Hydrolance" },
             caster = { frFR = "Sage des eaux corrompu / Mari", enUS = "Corrupt Living Water / Wise Mari" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -26,9 +26,9 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 106113,
             fallbackIcon = 136197,
-            fallbackName = { frFR = "Trait de doute / Souillure", enUS = "Haunting Scream / Dark Claw" },
+            fallbackName = { frFR = "Toucher de néant", enUS = "Touch of Nothingness" },
             caster = { frFR = "Sha du doute / Shambling Infestation", enUS = "Sha of Doubt / Haunting Sha" },
             isBoss = true,
             action = IM.ACTION.STOP,
@@ -80,9 +80,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Mists of Pandaria — Donjon", enUS = "Mists of Pandaria — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 107356,
             fallbackIcon = 136197,
-            fallbackName = { frFR = "Boule d'éclair / Étreinte de haine", enUS = "Ball of Lightning / Rising Hate" },
+            fallbackName = { frFR = "Haine montante", enUS = "Rising Hate" },
             caster = { frFR = "Novice corrompu / Taran Zhu", enUS = "Corrupted Novice / Taran Zhu" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -107,9 +107,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Mists of Pandaria — Donjon", enUS = "Mists of Pandaria — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 119822,
             fallbackIcon = 136089,
-            fallbackName = { frFR = "Conflagration / Lien de pierre / Tourbillon", enUS = "Conflagrate / Ironhide / Whirlwind" },
+            fallbackName = { frFR = "Conflagration", enUS = "Conflagrate" },
             caster = { frFR = "Tisseur de fer / Épreuve du roi", enUS = "Harthak Flameweaver / Ming the Cunning" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -161,9 +161,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Mists of Pandaria — Donjon", enUS = "Mists of Pandaria — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 121284,
             fallbackIcon = 136042,
-            fallbackName = { frFR = "Résine caustique / Charge", enUS = "Quick-Dry Resin / Gusting Winds" },
+            fallbackName = { frFR = "Coups de vent", enUS = "Gusting Winds" },
             caster = { frFR = "Tisse-résine sik'thik / Commandant Vo'jak", enUS = "Sik'thik Guardian / Wing Leader Ner'onok" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -188,9 +188,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Mists of Pandaria — Donjon", enUS = "Mists of Pandaria — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 113653,
             fallbackIcon = 135812,
-            fallbackName = { frFR = "Tome de flammes / Dragon de feu", enUS = "Dragon's Breath / Jolt" },
+            fallbackName = { frFR = "Souffle du dragon supérieur", enUS = "Greater Dragon's Breath" },
             caster = { frFR = "Tisseur de flammes Koegler / Érudit écarlate", enUS = "Flameweaver Koegler / Scarlet Scholar" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -215,9 +215,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Mists of Pandaria — Donjon", enUS = "Mists of Pandaria — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 113134,
             fallbackIcon = 135955,
-            fallbackName = { frFR = "Résurrection de masse / Soins sacrés", enUS = "Mass Resurrection / Heal" },
+            fallbackName = { frFR = "Résurrection de masse", enUS = "Mass Resurrection" },
             caster = { frFR = "Grande inquisitrice Blanchetête / Fanatique", enUS = "High Inquisitor Whitemane / Scarlet Fanatic" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -242,9 +242,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Mists of Pandaria — Donjon", enUS = "Mists of Pandaria — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 113996,
             fallbackIcon = 136197,
-            fallbackName = { frFR = "Salve d'ombre / Armure d'os / Peur", enUS = "Shadow Bolt / Bone Armor / Incinerate" },
+            fallbackName = { frFR = "Armure d'os", enUS = "Bone Armor" },
             caster = { frFR = "Sorcier nécro / Jandice / Gandling", enUS = "Scholomance Neophyte / Lillian Voss / Gandling" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -270,9 +270,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Mists of Pandaria — Raid", enUS = "Mists of Pandaria — Raid" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 118212,
             fallbackIcon = 136197,
-            fallbackName = { frFR = "Trait spirituel / Bouclier (Gara'jal & Rois)", enUS = "Shadow Bolt / Maddening Shout (Gara'jal & Spirit Kings)" },
+            fallbackName = { frFR = "Cri rendant fou", enUS = "Maddening Shout" },
             caster = { frFR = "Rois esprits / Gara'jal / Elegon", enUS = "Gara'jal Spirit Totem / Zian of the Endless Shadow" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -297,9 +297,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Mists of Pandaria — Raid", enUS = "Mists of Pandaria — Raid" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 122064,
             fallbackIcon = 136042,
-            fallbackName = { frFR = "Guérison / Résine ambrée (Mel'jarak & Shek'zeer)", enUS = "Mending / Amber Prison (Mel'jarak & Shek'zeer)" },
+            fallbackName = { frFR = "Guérison", enUS = "Mending" },
             caster = { frFR = "Maître du vent Mel'jarak / Zar'thik Battle-Mender", enUS = "Zar'thik Battle-Mender / Grand Empress Shek'zeer" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -324,9 +324,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Mists of Pandaria — Raid", enUS = "Mists of Pandaria — Raid" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 117309,
             fallbackIcon = 135846,
-            fallbackName = { frFR = "Éclair de foudre / Corruption (Protecteurs)", enUS = "Lightning Bolt / Cleansing Waters (Protectors)" },
+            fallbackName = { frFR = "Eaux purificatrices", enUS = "Cleansing Waters" },
             caster = { frFR = "Protecteurs de l'Éternel / Tsulong / Sha de la peur", enUS = "Elder Asani / Elder Regail / Sha of Fear" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -351,9 +351,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Mists of Pandaria — Raid", enUS = "Mists of Pandaria — Raid" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 136587,
             fallbackIcon = 136048,
-            fallbackName = { frFR = "Sable déferlant / Soins (Conseil & Horridon)", enUS = "Sand Bolt / Venomous Effusion (Horridon & Council)" },
+            fallbackName = { frFR = "Salve d'éclairs venimeux", enUS = "Venom Bolt Volley" },
             caster = { frFR = "Prêtre des sables / Sul le Rampeur / Dark Animus", enUS = "Farraki Sand Conjurer / Gurubashi Venom Priest / Council" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -378,9 +378,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Mists of Pandaria — Raid", enUS = "Mists of Pandaria — Raid" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 145065,
             fallbackIcon = 136197,
-            fallbackName = { frFR = "Chaîne de soins / Contrôle mental (Garrosh & Galakras)", enUS = "Chain Heal / Touch of Y'Shaarj (Galakras & Garrosh)" },
+            fallbackName = { frFR = "Toucher d'Y'Shaarj", enUS = "Touch of Y'Shaarj" },
             caster = { frFR = "Chaman / Factionnaires / Garrosh Hurlenfer", enUS = "Dragonmaw Tidal Shaman / Garrosh Hellscream" },
             isBoss = true,
             action = IM.ACTION.KICK,

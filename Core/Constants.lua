@@ -12,6 +12,8 @@ IM.FLAVOR = {
 IM.ACTION = {
     KICK = "KICK",
     STOP = "STOP",
+    STEAL = "STEAL",
+    PURGE = "PURGE",
 }
 
 IM.PRIORITY = {
@@ -70,6 +72,14 @@ IM.EXPANSION_ORDER = {
     CLASSIC  = 120,
 }
 
+IM.THEME = {
+    GRIMOIRE = "GRIMOIRE",
+    MIDNIGHT = "MIDNIGHT",
+    CODEX = "CODEX",
+    STONE = "STONE",
+    CLASSIC_SLATE = "CLASSIC_SLATE",
+}
+
 IM.FALLBACK_ICON_ID = 134400 -- Interface\Icons\INV_Misc_QuestionMark
 
 IM.DEFAULTS = {
@@ -97,6 +107,7 @@ IM.DEFAULTS = {
     compactBgAlpha = 80,
     frameAlpha = 100,
     scale = 100,
+    theme = "GRIMOIRE",
     selectedInstanceId = nil,
     -- Future-ready hooks (Dispels/Purges, Trash Traps, Express Recap, Role Filters, Personal Notes)
     activeTab = "INTERRUPTS",

@@ -12,9 +12,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Shadowlands — Donjon", enUS = "Shadowlands — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 320462,
             fallbackIcon = 136197,
-            fallbackName = { frFR = "Salve de traits nécrotiques", enUS = "Necrotic Bolt Volley" },
+            fallbackName = { frFR = "Trait nécrotique", enUS = "Necrotic Bolt" },
             caster = { frFR = "Zolramus / Nalthor / Nécro-lieur", enUS = "Zolramus Bonecarver / Necromancer / Amarth" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -32,9 +32,9 @@ IM:RegisterInstance({
             },
         },
         {
-            spellID = nil,
+            spellID = 334748,
             fallbackIcon = 135906,
-            fallbackName = { frFR = "Réparation de chair / Sombre guérison", enUS = "Drain Fluids / Repair Flesh" },
+            fallbackName = { frFR = "Drain de fluides", enUS = "Drain Fluids" },
             caster = { frFR = "Chirurgien suturé / Docteur Stitchflesh", enUS = "Suture Assistant / Surgeon Stitchflesh" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -73,9 +73,9 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 329110,
             fallbackIcon = 136197,
-            fallbackName = { frFR = "Crachat virulent / Contrôle", enUS = "Grip of Infection / Slime Injection" },
+            fallbackName = { frFR = "Injection de slime", enUS = "Slime Injection" },
             caster = { frFR = "Docteur Ickus / Margrave Stradama", enUS = "Doctor Ickus / Brood Ambusher" },
             isBoss = true,
             action = IM.ACTION.STOP,
@@ -100,9 +100,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Shadowlands — Donjon", enUS = "Shadowlands — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 321828,
             fallbackIcon = 136042,
-            fallbackName = { frFR = "Croissance nourricière / Soins (Patty Cake)", enUS = "Nourish the Forest / Patty Cake" },
+            fallbackName = { frFR = "Balle aux prisonniers", enUS = "Patty Cake" },
             caster = { frFR = "Tisse-rêve drust / Mandebrume", enUS = "Drust Harvester / Mistcaller / Boughbreaker" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -120,9 +120,9 @@ IM:RegisterInstance({
             },
         },
         {
-            spellID = nil,
+            spellID = 322450,
             fallbackIcon = 135906,
-            fallbackName = { frFR = "Bramblethorn / Soins parasites", enUS = "Consumption / Parasitic Pacification" },
+            fallbackName = { frFR = "Consommation", enUS = "Consumption" },
             caster = { frFR = "Gorm mâche-épines / Tred'ova", enUS = "Spinemaw Staghorn / Tred'ova" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -147,9 +147,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Shadowlands — Donjon", enUS = "Shadowlands — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 326829,
             fallbackIcon = 136197,
-            fallbackName = { frFR = "Fléau maudit / Malédiction d'obsolescence", enUS = "Wicked Bolt / Curse of Obliteration" },
+            fallbackName = { frFR = "Trait maudit", enUS = "Wicked Bolt" },
             caster = { frFR = "Oblitérant dépravé / Echelon", enUS = "Depraved Houndmaster / Depraved Collector" },
             isBoss = false,
             action = IM.ACTION.KICK,
@@ -161,9 +161,9 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 325701,
             fallbackIcon = 136224,
-            fallbackName = { frFR = "Siphon de vie / Trait de péché", enUS = "Siphon Life / Sinbolt" },
+            fallbackName = { frFR = "Siphon de vie", enUS = "Siphon Life" },
             caster = { frFR = "Grand adjudicateur Alizée / Chambellan", enUS = "High Adjudicator Aleez / Darkblade" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -188,9 +188,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Shadowlands — Donjon", enUS = "Shadowlands — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 341969,
             fallbackIcon = 136197,
-            fallbackName = { frFR = "Salve flétrissante / Nécrose", enUS = "Withering Discharge / Necrotic Bolt" },
+            fallbackName = { frFR = "Décharge flétrissante", enUS = "Withering Discharge" },
             caster = { frFR = "Nécromancien osseux / Kul'tharok", enUS = "Blighted Sludge-Spewer / Rancid Gasbag" },
             isBoss = false,
             action = IM.ACTION.KICK,
@@ -229,9 +229,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Shadowlands — Donjon", enUS = "Shadowlands — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 332605,
             fallbackIcon = 136071,
-            fallbackName = { frFR = "Maléfice / Vague de soins / Rage", enUS = "Hex / Healing Wave / Rage" },
+            fallbackName = { frFR = "Maléfice", enUS = "Hex" },
             caster = { frFR = "Prêtre sombre hakkari / Masque enragé", enUS = "Atal'ai Devoted / Enraged Spirit" },
             isBoss = false,
             action = IM.ACTION.STOP,
@@ -243,9 +243,9 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 331933,
             fallbackIcon = 135843,
-            fallbackName = { frFR = "Surcharge / Lubrifier (Mécagnomes)", enUS = "Haywire / Lubricate" },
+            fallbackName = { frFR = "Détraqué", enUS = "Haywire" },
             caster = { frFR = "Mécagnome / Millificent Tempête-de-Mana", enUS = "Lubricator / Millificent Manastorm" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -270,9 +270,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Shadowlands — Donjon", enUS = "Shadowlands — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 327413,
             fallbackIcon = 135955,
-            fallbackName = { frFR = "Fardeau de savoir / Châtiment rebelle", enUS = "Burden of Knowledge / Rebellious Fist" },
+            fallbackName = { frFR = "Poing rebelle", enUS = "Rebellious Fist" },
             caster = { frFR = "Mande-ciel kyrian / Oryphrion", enUS = "Forsworn Mender / Forsworn Castigator" },
             isBoss = false,
             action = IM.ACTION.KICK,
@@ -284,9 +284,9 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 327648,
             fallbackIcon = 135906,
-            fallbackName = { frFR = "Bénédiction sombre / Reconstruction", enUS = "Dark Lash / Internal Strife" },
+            fallbackName = { frFR = "Lutte interne", enUS = "Internal Strife" },
             caster = { frFR = "Acolyte désavoué / Devos", enUS = "Forsworn Stealthclaw / Ventunax" },
             isBoss = true,
             action = IM.ACTION.STOP,
@@ -311,9 +311,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Shadowlands — Donjon", enUS = "Shadowlands — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 336277,
             fallbackIcon = 136197,
-            fallbackName = { frFR = "Trait maudit / Sombre écho", enUS = "Wicked Bolt / Gloom Squall" },
+            fallbackName = { frFR = "Bourrasque lugubre", enUS = "Gloom Squall" },
             caster = { frFR = "Sentinelle du caveau / Chambellan", enUS = "Wicked Oppressor / Research Scribe" },
             isBoss = false,
             action = IM.ACTION.KICK,
@@ -325,9 +325,9 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 321038,
             fallbackIcon = 135906,
-            fallbackName = { frFR = "Drain d'anima / Bouclier sanguin", enUS = "Anima Drain / Wrack Soul" },
+            fallbackName = { frFR = "Torture d'âme", enUS = "Wrack Soul" },
             caster = { frFR = "Collecteur dépravé / Général Kaal", enUS = "Depths Warden / General Kaal" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -352,9 +352,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Shadowlands — Mégadonjon (2 ailes M+)", enUS = "Shadowlands — Mega-Dungeon (2 Wings)" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 354297,
             fallbackIcon = 136224,
-            fallbackName = { frFR = "Hyper-lumière / Salve arcanique / Soins", enUS = "Hyperlight Bolt / Invigorating Fish Stick" },
+            fallbackName = { frFR = "Éclair hyperlumineux", enUS = "Hyperlight Bolt" },
             caster = { frFR = "Négociant du Cartel / So'leah", enUS = "Cartel Wiseguy / Timecap'n Hooktail / So'leah" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -366,9 +366,9 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 354291,
             fallbackIcon = 136071,
-            fallbackName = { frFR = "Verrouillage / Canalisation de star", enUS = "Double Time / Unstable Rift" },
+            fallbackName = { frFR = "Barrière de lumière solide", enUS = "Hard Light Barrier" },
             caster = { frFR = "Gardien de porte / Zo'phex / Myza", enUS = "Support Officer / Cartel Muscle" },
             isBoss = false,
             action = IM.ACTION.STOP,
@@ -394,9 +394,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Shadowlands — Raid (S1)", enUS = "Shadowlands — Raid (S1)" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 333002,
             fallbackIcon = 136197,
-            fallbackName = { frFR = "Salve d'anima / Trait impie (Kael'thas & Denathrius)", enUS = "Crimson Flurry / Scorn (Kael'thas & Denathrius)" },
+            fallbackName = { frFR = "Marque vulgaire", enUS = "Vulgar Brand" },
             caster = { frFR = "Occultistes de Kael'thas / Cabalistes de Denathrius", enUS = "Vile Occultists / Crimson Cabalists" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -408,9 +408,9 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 334971,
             fallbackIcon = 135906,
-            fallbackName = { frFR = "Contrôle d'adds / Dissipation de grâce", enUS = "Add Stuns / Stone Legion Skirmishers" },
+            fallbackName = { frFR = "Rugissement mortel", enUS = "Deathly Roar" },
             caster = { frFR = "Généraux de la Légion de pierre / Altimor", enUS = "Stone Legion Generals / Huntsman Altimor" },
             isBoss = true,
             action = IM.ACTION.STOP,
@@ -435,9 +435,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Shadowlands — Raid (S2)", enUS = "Shadowlands — Raid (S2)" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 348756,
             fallbackIcon = 136197,
-            fallbackName = { frFR = "Hurlement de lamentation / Salve (Kel'Thuzad & Sylvanas)", enUS = "Frost Blast / Ruin (Kel'Thuzad & Sylvanas)" },
+            fallbackName = { frFR = "Explosion de givre", enUS = "Frost Blast" },
             caster = { frFR = "Phylactère de Kel'Thuzad / Sentinelles de Sylvanas", enUS = "Remnant of Kel'Thuzad / Dark Sentinels" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -449,9 +449,9 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 352052,
             fallbackIcon = 136121,
-            fallbackName = { frFR = "Chaînes / Boules à pointes (Tourmenteur)", enUS = "Spiked Balls / Mawsworn Adds" },
+            fallbackName = { frFR = "Boules à pointes", enUS = "Spiked Balls" },
             caster = { frFR = "Painsmith Raznal / Vestige de Ner'zhul", enUS = "Painsmith Raznal / Remnant of Ner'zhul" },
             isBoss = true,
             action = IM.ACTION.STOP,
@@ -476,9 +476,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Shadowlands — Raid (S3)", enUS = "Shadowlands — Raid (S3)" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 363031,
             fallbackIcon = 136224,
-            fallbackName = { frFR = "Décharge cosmique / Matrice (Rygelon & Geôlier)", enUS = "Cosmic Bolt / Dark Martyrdom (Anduin & Jailer)" },
+            fallbackName = { frFR = "Explosion d'âme", enUS = "Soul Explosion" },
             caster = { frFR = "Adds d'Anduin / Seigneurs de l'effroi / Geôlier", enUS = "Anduin Hope Adds / Lords of Dread / Jailer" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -490,9 +490,9 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 360115,
             fallbackIcon = 135906,
-            fallbackName = { frFR = "Siphon d'énergie / Contrôle (Prototype & Halondrus)", enUS = "Reclaim / Add Control (Prototype & Halondrus)" },
+            fallbackName = { frFR = "Récupération", enUS = "Reclaim" },
             caster = { frFR = "Panthéon des prototypes / Halondrus", enUS = "Prototype Pantheon / Halondrus" },
             isBoss = true,
             action = IM.ACTION.STOP,

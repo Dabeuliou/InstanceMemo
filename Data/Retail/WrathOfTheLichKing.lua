@@ -12,9 +12,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "WotLK — Donjon", enUS = "WotLK — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 48400,
             fallbackIcon = 135846,
-            fallbackName = { frFR = "Trait de givre / Trait sombre / Tombeau de givre", enUS = "Frostbolt / Frost Tomb / Shadow Bolt" },
+            fallbackName = { frFR = "Tombeau de givre", enUS = "Frost Tomb" },
             caster = { frFR = "Keleseth / Runecaster écorche-dragon", enUS = "Prince Keleseth / Dragonflayer Runecaster" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -39,9 +39,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "WotLK — Donjon", enUS = "WotLK — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 48276,
             fallbackIcon = 135906,
-            fallbackName = { frFR = "Soins / Rituel de l'épée", enUS = "Ritual of the Sword / Heal" },
+            fallbackName = { frFR = "Rituel de l'épée", enUS = "Ritual of the Sword" },
             caster = { frFR = "Svala Tristetombe / Skadi", enUS = "Svala Sorrowgrave / Ymirjar Necromancer" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -66,9 +66,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "WotLK — Donjon", enUS = "WotLK — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 47736,
             fallbackIcon = 136224,
-            fallbackName = { frFR = "Métamorphose / Trait arcanique / Soins", enUS = "Polymorph / Arcane Torrent / Heal" },
+            fallbackName = { frFR = "Arrêt du temps", enUS = "Time Stop" },
             caster = { frFR = "Magus Telestra / Enchanteur azur", enUS = "Grand Magus Telestra / Azure Warder" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -93,9 +93,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "WotLK — Donjon", enUS = "WotLK — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 51110,
             fallbackIcon = 136224,
-            fallbackName = { frFR = "Éclair d'arcane / Souffle du temps", enUS = "Arcane Missiles / Stop Time" },
+            fallbackName = { frFR = "Explosion des arcanes renforcée", enUS = "Empowered Arcane Explosion" },
             caster = { frFR = "Varos / Gardien des arcanes / Eregos", enUS = "Mage-Lord Urom / Ley-Guardian Eregos" },
             isBoss = true,
             action = IM.ACTION.STOP,
@@ -120,9 +120,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "WotLK — Donjon", enUS = "WotLK — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 52086,
             fallbackIcon = 136042,
-            fallbackName = { frFR = "Enchevêtrement / Toile / Martèlement", enUS = "Web Wrap / Pound / Drain" },
+            fallbackName = { frFR = "Enveloppe de toile", enUS = "Web Wrap" },
             caster = { frFR = "Hadronox / Anub'arak / Guetteur", enUS = "Krik'thir / Anub'arak / Anub'ar Webspinner" },
             isBoss = true,
             action = IM.ACTION.STOP,
@@ -147,9 +147,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "WotLK — Donjon", enUS = "WotLK — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 56698,
             fallbackIcon = 136197,
-            fallbackName = { frFR = "Trait de l'ombre / Soins du Crépuscule / Folie", enUS = "Shadow Blast / Twilight Mending / Insanity" },
+            fallbackName = { frFR = "Trait de l'ombre", enUS = "Shadow Blast" },
             caster = { frFR = "Tisseur de sort ahn'kahar / Volazj", enUS = "Ahn'kahar Spell Flinger / Herald Volazj" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -174,9 +174,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "WotLK — Donjon", enUS = "WotLK — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 49037,
             fallbackIcon = 136197,
-            fallbackName = { frFR = "Trait de l'ombre / Peur / Soins", enUS = "Shadow Bolt Volley / Fear / Heal" },
+            fallbackName = { frFR = "Éclair de givre", enUS = "Frostbolt" },
             caster = { frFR = "Tharon'ja / Novos l'Invocateur", enUS = "Novos the Summoner / Drakkari Shaman" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -201,9 +201,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "WotLK — Donjon", enUS = "WotLK — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 55098,
             fallbackIcon = 136042,
-            fallbackName = { frFR = "Mojo / Transformation / Éclair venimeux", enUS = "Mojo Puddle / Stone Form / Poison Bolt" },
+            fallbackName = { frFR = "Transformation", enUS = "Transformation" },
             caster = { frFR = "Slad'ran / Gal'darah / Féticheur drakkari", enUS = "Slad'ran / Moorabi / Drakkari Medicine Man" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -228,9 +228,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "WotLK — Donjon", enUS = "WotLK — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 58694,
             fallbackIcon = 136197,
-            fallbackName = { frFR = "Trait arcanique / Drain de mana", enUS = "Arcane Barrage / Portal Guardian" },
+            fallbackName = { frFR = "Vide arcanique", enUS = "Arcane Vacuum" },
             caster = { frFR = "Gardien de portail / Cyanigosa", enUS = "Portal Keeper / Cyanigosa" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -255,9 +255,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "WotLK — Donjon", enUS = "WotLK — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 50761,
             fallbackIcon = 136089,
-            fallbackName = { frFR = "Déflagration sombre / Tribunal des âges", enUS = "Dark Matter / Searing Gaze" },
+            fallbackName = { frFR = "Pilier de malheur", enUS = "Pillar of Woe" },
             caster = { frFR = "Sjonnir / Krystallus / Tribunal", enUS = "Maiden of Grief / Tribunal of Ages / Sjonnir" },
             isBoss = true,
             action = IM.ACTION.STOP,
@@ -282,9 +282,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "WotLK — Donjon", enUS = "WotLK — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 52960,
             fallbackIcon = 136048,
-            fallbackName = { frFR = "Nova de foudre / Tourbillon / Armure", enUS = "Lightning Nova / Shatter" },
+            fallbackName = { frFR = "Nova de foudre", enUS = "Lightning Nova" },
             caster = { frFR = "Loken / Volkhan / Ionar", enUS = "Loken / Ionar / Stormforged Mender" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -309,16 +309,100 @@ IM:RegisterInstance({
     subtitle = { frFR = "WotLK — Donjon", enUS = "WotLK — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
-            fallbackIcon = 136197,
-            fallbackName = { frFR = "Sommeil / Chaîne d'ombre / Peur", enUS = "Sleep / Mind Flay / Shadow Bolt" },
-            caster = { frFR = "Mal'Ganis / Acolyte sombre / Salramm", enUS = "Mal'Ganis / Meathook / Dark Necromancer" },
+            spellID = 52723,
+            fallbackIcon = 136232,
+            fallbackName = { frFR = "Toucher vampirique", enUS = "Vampiric Touch" },
+            caster = { frFR = "Mal'Ganis", enUS = "Mal'Ganis" },
+            isBoss = true,
+            action = IM.ACTION.STEAL,
+            priority = IM.PRIORITY.CRITICAL,
+            note = {
+                frFR = "Buff magique : soigne Mal'Ganis pour 50 % des dégâts en mêlée. À voler (Mage) ou purger immédiatement !",
+                enUS = "Magic buff: heals Mal'Ganis for 50% of melee damage dealt. Spellsteal or Purge immediately!",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
+        },
+        {
+            spellID = 52721,
+            fallbackIcon = 136091,
+            fallbackName = { frFR = "Sommeil", enUS = "Sleep" },
+            caster = { frFR = "Mal'Ganis", enUS = "Mal'Ganis" },
             isBoss = true,
             action = IM.ACTION.KICK,
             priority = IM.PRIORITY.CRITICAL,
             note = {
-                frFR = "Mal'Ganis : interrompre Sommeil et tourner le boss dos au groupe pour Charognard !",
-                enUS = "Mal'Ganis: kick Sleep and face boss away for Carrion Swarm!",
+                frFR = "Incantation de 1 s : endort un allié pendant 10 s. Interrompre en priorité ou dissiper la magie.",
+                enUS = "1s cast: puts a party member to sleep for up to 10s. Priority interrupt or Magic dispel.",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
+        },
+        {
+            spellID = 52722,
+            fallbackIcon = 136225,
+            fallbackName = { frFR = "Attaque mentale", enUS = "Mind Blast" },
+            caster = { frFR = "Mal'Ganis", enUS = "Mal'Ganis" },
+            isBoss = true,
+            action = IM.ACTION.KICK,
+            priority = IM.PRIORITY.HIGH,
+            note = {
+                frFR = "Incantation d'Ombre de 1,5 s. Tourner aussi Mal'Ganis dos au groupe pour Essaim charognard.",
+                enUS = "1.5s Shadow cast. Also face Mal'Ganis away from the party for Carrion Swarm.",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
+        },
+        {
+            spellID = 52708,
+            fallbackIcon = 136170,
+            fallbackName = { frFR = "Voler la chair", enUS = "Steal Flesh" },
+            caster = { frFR = "Salramm le Façonneur de chair", enUS = "Salramm the Fleshcrafter" },
+            isBoss = true,
+            action = IM.ACTION.KICK,
+            priority = IM.PRIORITY.CRITICAL,
+            note = {
+                frFR = "Canalisation de 2 s : -75 % dégâts infligés sur la cible et +75 % sur Salramm. Couper vite ! Attention aussi à Trait de l'ombre et Malédiction de chair distordue.",
+                enUS = "2s channel: -75% damage dealt on the target and +75% on Salramm. Interrupt fast! Also watch Shadow Bolt and Curse of Twisted Flesh.",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
+        },
+        {
+            spellID = 52772,
+            fallbackIcon = 136139,
+            fallbackName = { frFR = "Malédiction d'effort", enUS = "Curse of Exertion" },
+            caster = { frFR = "Chronoseigneur Époque", enUS = "Chrono-Lord Epoch" },
+            isBoss = true,
+            action = IM.ACTION.PURGE,
+            priority = IM.PRIORITY.UTILITY,
+            note = {
+                frFR = "Malédiction : double le coût des sorts et techniques pendant 10 s. À dissiper vite (Mage/Druide). Attention à Arrêt du temps en Héroïque.",
+                enUS = "Curse: doubles spell and ability resource costs for 10s. Decurse promptly! Watch for Time Stop on Heroic.",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
+        },
+        {
+            spellID = 58770,
+            fallbackIcon = 136209,
+            fallbackName = { frFR = "Drain de mana", enUS = "Drain Mana" },
+            caster = { frFR = "Nécromancien sombre", enUS = "Dark Necromancer" },
+            isBoss = false,
+            action = IM.ACTION.KICK,
+            priority = IM.PRIORITY.HIGH,
+            note = {
+                frFR = "Canalisation d'Ombre : draine jusqu'à 5 000 pts de mana en 5 s. Interrompre pour protéger le soigneur ; couper aussi Trait de l'ombre.",
+                enUS = "Shadow channel: drains up to 5,000 mana over 5s. Interrupt to protect the healer; also kick Shadow Bolt.",
+            },
+            roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
+        },
+        {
+            spellID = 52635,
+            fallbackIcon = 136227,
+            fallbackName = { frFR = "Accélérer", enUS = "Accelerate" },
+            caster = { frFR = "Chasseur infini", enUS = "Infinite Hunter" },
+            isBoss = false,
+            action = IM.ACTION.STEAL,
+            priority = IM.PRIORITY.UTILITY,
+            note = {
+                frFR = "Buff magique cumulable (20 charges) : +10 % vitesse d'attaque et d'incantation par charge. Voler (Mage) ou purger !",
+                enUS = "Stackable Magic buff (up to 20 stacks): +10% attack and casting speed per stack. Spellsteal or Purge!",
             },
             roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
         },
@@ -336,9 +420,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "WotLK — Donjon", enUS = "WotLK — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 66537,
             fallbackIcon = 135955,
-            fallbackName = { frFR = "Vague de soins / Pénitence / Lumière aveuglante", enUS = "Holy Smite / Heal / Mind Flay" },
+            fallbackName = { frFR = "Rénovation", enUS = "Renew" },
             caster = { frFR = "Confesseur d'argent Paletress / Eadric / Chevalier noir", enUS = "Confessor Paletress / Black Knight" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -363,9 +447,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "WotLK — Donjon", enUS = "WotLK — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 70322,
             fallbackIcon = 136197,
-            fallbackName = { frFR = "Trait fantôme / Âme miroir", enUS = "Phantom Blast / Mirrored Soul" },
+            fallbackName = { frFR = "Trait fantôme", enUS = "Phantom Blast" },
             caster = { frFR = "Bronjahm / Dévoreur d'âmes / Adepte", enUS = "Bronjahm / Devourer of Souls / Soulguard Adept" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -387,12 +471,12 @@ IM:RegisterInstance({
     instanceType = "party",
     order = 150,
     name = { frFR = "Fosse de Saron", enUS = "Pit of Saron" },
-    subtitle = { frFR = "WotLK — Donjon (Midnight M+)", enUS = "WotLK — Dungeon (Midnight M+)" },
+    subtitle = { frFR = "WotLK — Donjon", enUS = "WotLK — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 69172,
             fallbackIcon = 135846,
-            fallbackName = { frFR = "Trait de givre / Malédiction / Blizzard", enUS = "Frostbolt / Overlord's Brand / Volley" },
+            fallbackName = { frFR = "Marque du suzerain", enUS = "Overlord's Brand" },
             caster = { frFR = "Maître-forge Garfrost / Krick & Ick / Tyrannus", enUS = "Scourgelord Tyrannus / Ymirjar Deathbringer" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -417,9 +501,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "WotLK — Donjon", enUS = "WotLK — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 72169,
             fallbackIcon = 136197,
-            fallbackName = { frFR = "Flèche fantôme / Flamme noire / Peur", enUS = "Shadow Word: Pain / Flamestrike / Silence" },
+            fallbackName = { frFR = "Choc de flammes", enUS = "Flamestrike" },
             caster = { frFR = "Falric / Marwyn / Prêtre fantomatique", enUS = "Ghostly Priest / Tortured Rifleman / Phantom Mage" },
             isBoss = false,
             action = IM.ACTION.KICK,
@@ -445,9 +529,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "WotLK — Raid", enUS = "WotLK — Raid" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 28478,
             fallbackIcon = 135846,
-            fallbackName = { frFR = "Trait de givre (Kel'Thuzad) / Explosion de givre", enUS = "Frostbolt (Kel'Thuzad) / Chains" },
+            fallbackName = { frFR = "Trait de givre (Kel'Thuzad)", enUS = "Frostbolt (Kel'Thuzad)" },
             caster = { frFR = "Kel'Thuzad / Razuvious / Gothik", enUS = "Kel'Thuzad / Instructor Razuvious" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -472,9 +556,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "WotLK — Raid", enUS = "WotLK — Raid" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 57491,
             fallbackIcon = 135812,
-            fallbackName = { frFR = "Mur de flammes / Fissure d'ombre", enUS = "Flame Tsunami / Shadow Fissure" },
+            fallbackName = { frFR = "Tsunami de flammes", enUS = "Flame Tsunami" },
             caster = { frFR = "Sartharion / Drakes du Crépuscule", enUS = "Sartharion / Twilight Drakes" },
             isBoss = true,
             action = IM.ACTION.STOP,
@@ -499,9 +583,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "WotLK — Raid", enUS = "WotLK — Raid" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 57407,
             fallbackIcon = 136224,
-            fallbackName = { frFR = "Vortex / Étincelle de pouvoir", enUS = "Vortex / Surge of Power" },
+            fallbackName = { frFR = "Surcharge de puissance", enUS = "Surge of Power" },
             caster = { frFR = "Malygos", enUS = "Malygos" },
             isBoss = true,
             action = IM.ACTION.STOP,
@@ -526,9 +610,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "WotLK — Raid", enUS = "WotLK — Raid" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 72092,
             fallbackIcon = 136048,
-            fallbackName = { frFR = "Orbe gelé / Tempête de météores", enUS = "Frozen Orb / Flaming Cinder" },
+            fallbackName = { frFR = "Orbe gelé", enUS = "Frozen Orb" },
             caster = { frFR = "Koralon / Toravon / Emalon", enUS = "Emalon / Koralon / Toravon" },
             isBoss = true,
             action = IM.ACTION.STOP,
@@ -553,9 +637,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "WotLK — Raid", enUS = "WotLK — Raid" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 62661,
             fallbackIcon = 136197,
-            fallbackName = { frFR = "Déflagration incendiaire / Sombre (Vezax & Yogg)", enUS = "Searing Flames / Dark Volley (Vezax & Freya)" },
+            fallbackName = { frFR = "Flammes incendiaires", enUS = "Searing Flames" },
             caster = { frFR = "Général Vezax / Freya / Yogg-Saron / Tranchécaille", enUS = "General Vezax / Dark Rune Sentinels / Yogg-Saron" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -580,9 +664,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "WotLK — Raid", enUS = "WotLK — Raid" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 65875,
             fallbackIcon = 135955,
-            fallbackName = { frFR = "Soins / Métamorphose / Pacte des jumelles", enUS = "Twin's Pact / Polymorph / Heal" },
+            fallbackName = { frFR = "Pacte des jumelles", enUS = "Twin's Pact" },
             caster = { frFR = "Champions de faction / Jumelles val'kyrs / Anub'arak", enUS = "Faction Champions / Twin Val'kyr / Jaraxxus" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -607,9 +691,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "WotLK — Raid", enUS = "WotLK — Raid" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 18431,
             fallbackIcon = 136121,
-            fallbackName = { frFR = "Rugissement terrifiant / Souffle profond", enUS = "Bellowing Roar / Deep Breath" },
+            fallbackName = { frFR = "Rugissement terrifiant", enUS = "Bellowing Roar" },
             caster = { frFR = "Onyxia", enUS = "Onyxia" },
             isBoss = true,
             action = IM.ACTION.STOP,
@@ -634,9 +718,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "WotLK — Raid", enUS = "WotLK — Raid" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 70903,
             fallbackIcon = 136197,
-            fallbackName = { frFR = "Salve d'ombre / Profanation / Remède", enUS = "Shadow Bolt / Dark Martyrdom / Necrotic Plague" },
+            fallbackName = { frFR = "Martyre sombre", enUS = "Dark Martyrdom" },
             caster = { frFR = "Dame Murmemort / Valithria / Roi-liche", enUS = "Lady Deathwhisper / Blood Prince Council / Lich King" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -661,9 +745,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "WotLK — Raid", enUS = "WotLK — Raid" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 74562,
             fallbackIcon = 135812,
-            fallbackName = { frFR = "Combustion / Consommation d'ombre", enUS = "Fiery Combustion / Soul Consumption" },
+            fallbackName = { frFR = "Combustion ardente", enUS = "Fiery Combustion" },
             caster = { frFR = "Halion", enUS = "Halion" },
             isBoss = true,
             action = IM.ACTION.STOP,

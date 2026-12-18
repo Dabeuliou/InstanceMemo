@@ -12,9 +12,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Legion — Donjon", enUS = "Legion — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 200248,
             fallbackIcon = 136197,
-            fallbackName = { frFR = "Trait spirituel / Épouvante", enUS = "Spirit Blast / Arcanist Volley" },
+            fallbackName = { frFR = "Blitz des arcanes", enUS = "Arcane Blitz" },
             caster = { frFR = "Arcaniste ressuscité / Conseiller spectral", enUS = "Risen Arcanist / Ghostly Councilor" },
             isBoss = false,
             action = IM.ACTION.KICK,
@@ -67,9 +67,9 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 209471,
             fallbackIcon = 136197,
-            fallbackName = { frFR = "Cri d'alarme / Détonation", enUS = "Eye Storm / Bewitch" },
+            fallbackName = { frFR = "Tempête d'yeux", enUS = "Eye Storm" },
             caster = { frFR = "Oeil vigilant / Inquisitrice", enUS = "Watchful Inquisitor / Felbound Enforcer" },
             isBoss = false,
             action = IM.ACTION.STOP,
@@ -94,9 +94,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Legion — Donjon", enUS = "Legion — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 204402,
             fallbackIcon = 136197,
-            fallbackName = { frFR = "Éclair de cauchemar / Hurlement", enUS = "Star Shower / Maddening Roar" },
+            fallbackName = { frFR = "Pluie d'étoiles", enUS = "Star Shower" },
             caster = { frFR = "Invocateur de cauchemar / Garde-rêve", enUS = "Dreadsoul Ruiner / Rotheart Keeper" },
             isBoss = false,
             action = IM.ACTION.KICK,
@@ -203,9 +203,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Legion — Donjon", enUS = "Legion — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 195038,
             fallbackIcon = 136197,
-            fallbackName = { frFR = "Déflagration maudite / Torrent", enUS = "Defiant Strike / Brackwater Barrage" },
+            fallbackName = { frFR = "Frappe défiante", enUS = "Defiant Strike" },
             caster = { frFR = "Marinarque / Lieur de brume", enUS = "Seacursed Mistcaller / Waterlogged Soul Guard" },
             isBoss = false,
             action = IM.ACTION.KICK,
@@ -230,9 +230,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Legion — Donjon", enUS = "Legion — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 226347,
             fallbackIcon = 136089,
-            fallbackName = { frFR = "Bouclier pierre / Frénésie des peltes", enUS = "Frenzy / Stone Shatter" },
+            fallbackName = { frFR = "Bris-pierre", enUS = "Stone Shatter" },
             caster = { frFR = "Bâtisseur / Briseur de roche", enUS = "Rockback Gnasher / Vileshard Hulk" },
             isBoss = false,
             action = IM.ACTION.STOP,
@@ -257,9 +257,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Legion — Donjon", enUS = "Legion — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 203176,
             fallbackIcon = 136224,
-            fallbackName = { frFR = "Reconstitution / Explosion du Néant", enUS = "Arcane Reconstitution / Prophecies" },
+            fallbackName = { frFR = "Salve accélérée", enUS = "Accelerating Blast" },
             caster = { frFR = "Érudite flétrie / Conseiller Vandros", enUS = "Withered Manawraith / Advisor Vandros" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -311,9 +311,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Legion — Mégadonjon (Haut & Bas)", enUS = "Legion — Mega-Dungeon (Upper & Lower)" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 228239,
             fallbackIcon = 135846,
-            fallbackName = { frFR = "Coup de froid / Trait d'ombre / Volonté", enUS = "Frostbite / Terrifying Wail / Energy" },
+            fallbackName = { frFR = "Vrombissement terrifiant", enUS = "Terrifying Wail" },
             caster = { frFR = "Ombre de Medivh / Damoiselle / Moroes", enUS = "Shade of Medivh / Ghostly Philanthropist" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -420,9 +420,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Legion — Raid", enUS = "Legion — Raid" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 215356,
             fallbackIcon = 136197,
-            fallbackName = { frFR = "Corruption / Salve (Il'gynoth & Xavius)", enUS = "Mind Flay / Nightmare Horrors (Il'gynoth & Xavius)" },
+            fallbackName = { frFR = "Fouet mental", enUS = "Mind Flay" },
             caster = { frFR = "Tentacules d'Il'gynoth / Cénarius / Xavius", enUS = "Il'gynoth Deathglare Tentacles / Cenarius Wisps" },
             isBoss = true,
             action = IM.ACTION.KICK,

@@ -12,9 +12,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Warlords of Draenor — Donjon", enUS = "Warlords of Draenor — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 154235,
             fallbackIcon = 135955,
-            fallbackName = { frFR = "Guérison sacrée / Trait sacré / Peur", enUS = "Mend / Mind Spike / Seed of Malevolence" },
+            fallbackName = { frFR = "Pointe mentale", enUS = "Mind Spike" },
             caster = { frFR = "Clerc sargerei / Nyami / Teron'gor", enUS = "Sargerei Cleric / Soulbinder Nyami / Teron'gor" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -66,9 +66,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Warlords of Draenor — Donjon", enUS = "Warlords of Draenor — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 164192,
             fallbackIcon = 135843,
-            fallbackName = { frFR = "Grenade / Flammes / Charge imprudente", enUS = "Stormshield / Activating Cannon / Dash" },
+            fallbackName = { frFR = "50 000 volts", enUS = "50,000 Volts" },
             caster = { frFR = "Technicienne / Canonnière main-noire", enUS = "Grimrail Technician / Grom'kar Boomer" },
             isBoss = false,
             action = IM.ACTION.STOP,
@@ -93,9 +93,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Warlords of Draenor — Donjon", enUS = "Warlords of Draenor — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 167516,
             fallbackIcon = 135843,
-            fallbackName = { frFR = "Cri de guerre / Trait de feu / Filet", enUS = "Throw Trap / Lava Blast / Shattering Blade" },
+            fallbackName = { frFR = "Déflagration de mitraille", enUS = "Shrapnel Blast" },
             caster = { frFR = "Grom'kar Battlemaster / Ogron", enUS = "Grom'kar Incinerator / Siegemaster Olugar" },
             isBoss = false,
             action = IM.ACTION.STOP,
@@ -120,9 +120,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Warlords of Draenor — Donjon", enUS = "Warlords of Draenor — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 152814,
             fallbackIcon = 136197,
-            fallbackName = { frFR = "Trait du Vide / Soins / Peste nécro", enUS = "Void Bolt / Necrotic Burst / Domination" },
+            fallbackName = { frFR = "Trait de l'ombre", enUS = "Shadow Bolt" },
             caster = { frFR = "Lieur d'ombre / Araignée / Ner'zhul", enUS = "Shadowmoon Bone-Mender / Void Spawn / Sadana" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -174,9 +174,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Warlords of Draenor — Donjon", enUS = "Warlords of Draenor — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 168082,
             fallbackIcon = 136042,
-            fallbackName = { frFR = "Eaux vitales / Boule de feu / Croissance", enUS = "Revitalizing Waters / Briarskin" },
+            fallbackName = { frFR = "Restauration", enUS = "Revitalize" },
             caster = { frFR = "Tisseur de vie / Protégé / Yalnu", enUS = "Everbloom Naturalist / Infested Icecaller / Sol" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -283,9 +283,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Warlords of Draenor — Raid", enUS = "Warlords of Draenor — Raid" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 184124,
             fallbackIcon = 136197,
-            fallbackName = { frFR = "Salve d'ombre / Appel infernal (Xhul / Mannoroth / Archimonde)", enUS = "Fel Blaze / Doomfire (Gorefiend & Archimonde)" },
+            fallbackName = { frFR = "Don des man'ari", enUS = "Gift of the Man'ari" },
             caster = { frFR = "Infernaux / Invocateurs d'Archimonde", enUS = "Sargerei Dominator / Hellfire Deathcaller / Archimonde" },
             isBoss = true,
             action = IM.ACTION.KICK,

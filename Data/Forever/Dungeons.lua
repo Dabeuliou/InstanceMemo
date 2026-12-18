@@ -162,7 +162,7 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 9053,
             fallbackIcon = 135812,
             fallbackName = { frFR = "Boule de feu", enUS = "Fireball" },
             caster = { frFR = "Évocateur défias", enUS = "Defias Evoker" },
@@ -176,9 +176,9 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 5174,
             fallbackIcon = 135846,
-            fallbackName = { frFR = "Blizzard / Éclair de givre", enUS = "Frostbolt / Blizzard" },
+            fallbackName = { frFR = "Cuisine de Macaron", enUS = "Cookie's Cooking" },
             caster = { frFR = "Magicien défias / Cookie", enUS = "Defias Wizard / Cookie" },
             isBoss = true,
             action = IM.ACTION.STOP,
@@ -216,7 +216,7 @@ IM:RegisterInstance({
     },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 7621,
             fallbackIcon = 136197,
             fallbackName = { frFR = "Maléfice d'Arugal", enUS = "Arugal's Curse" },
             caster = { frFR = "Archimage Arugal", enUS = "Archmage Arugal" },
@@ -236,9 +236,9 @@ IM:RegisterInstance({
             },
         },
         {
-            spellID = nil,
+            spellID = 7588,
             fallbackIcon = 135846,
-            fallbackName = { frFR = "Salve du vide / Trait des arcanes", enUS = "Void Bolt / Arcane Bolt" },
+            fallbackName = { frFR = "Salve du vide", enUS = "Void Bolt" },
             caster = { frFR = "Archimage Arugal / Sorcier ombrecroc", enUS = "Archmage Arugal / Shadowfang Sorcerer" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -250,7 +250,7 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 8715,
             fallbackIcon = 136121,
             fallbackName = { frFR = "Hurlement terrifiant", enUS = "Terrifying Howl" },
             caster = { frFR = "Worgen lugubre / Baron Mantebrume", enUS = "Bleak Worgen / Baron Silverlaine" },
@@ -284,7 +284,7 @@ IM:RegisterInstance({
     },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 11986,
             fallbackIcon = 135906,
             fallbackName = { frFR = "Vague de soins", enUS = "Healing Wave" },
             caster = { frFR = "Prêtresse de Brassenoire / Dame Sarevess", enUS = "Blackfathom Priestess / Lady Sarevess" },
@@ -317,7 +317,7 @@ IM:RegisterInstance({
             },
         },
         {
-            spellID = nil,
+            spellID = 8399,
             fallbackIcon = 136183,
             fallbackName = { frFR = "Sommeil", enUS = "Sleep" },
             caster = { frFR = "Seigneur du crépuscule Kelris", enUS = "Twilight Lord Kelris" },
@@ -405,7 +405,7 @@ IM:RegisterInstance({
     },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 23004,
             fallbackIcon = 135824,
             fallbackName = { frFR = "Invoquer un robot d'alerte", enUS = "Summon Alarm-o-Bot" },
             caster = { frFR = "Technicien sombrefer / Ingénieur", enUS = "Dark Iron Agent / Mechanized Sentry" },
@@ -419,9 +419,9 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 11085,
             fallbackIcon = 136048,
-            fallbackName = { frFR = "Arc électrique / Horion de radiation", enUS = "Chain Lightning / Radiation" },
+            fallbackName = { frFR = "Éclair en chaîne", enUS = "Chain Bolt" },
             caster = { frFR = "Electrocuteur 6000 / Élémentaire", enUS = "Electrocutioner 6000 / Dark Iron" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -433,9 +433,9 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 11504,
             fallbackIcon = 135843,
-            fallbackName = { frFR = "Détonation de bombe ambulante", enUS = "Walking Bomb Detonation" },
+            fallbackName = { frFR = "Effet de bombe ambulante", enUS = "Walking Bomb Effect" },
             caster = { frFR = "Mekgénieur Thermojoncteur", enUS = "Mekgineer Thermaplugg" },
             isBoss = true,
             action = IM.ACTION.STOP,
@@ -499,9 +499,9 @@ IM:RegisterInstance({
             },
         },
         {
-            spellID = nil,
+            spellID = 2484,
             fallbackIcon = 136102,
-            fallbackName = { frFR = "Totem de terre / Éclair", enUS = "Earthbind Totem / Lightning" },
+            fallbackName = { frFR = "Totem de lien terrestre", enUS = "Earthbind Totem" },
             caster = { frFR = "Chaman tête-de-mort", enUS = "Death's Head Shaman" },
             isBoss = false,
             action = IM.ACTION.STOP,
@@ -533,7 +533,7 @@ IM:RegisterInstance({
     },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 9232,
             fallbackIcon = 135955,
             fallbackName = { frFR = "Résurrection écarlate", enUS = "Scarlet Resurrection" },
             caster = { frFR = "Grand inquisiteur Blanchetête", enUS = "High Inquisitor Whitemane" },
@@ -560,9 +560,9 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 9435,
             fallbackIcon = 135812,
-            fallbackName = { frFR = "Explosion des arcanes / Trait de flammes", enUS = "Arcane Explosion / Flamestrike" },
+            fallbackName = { frFR = "Détonation", enUS = "Detonation" },
             caster = { frFR = "Arcaniste Doan / Évocateur écarlate", enUS = "Arcanist Doan / Scarlet Evoker" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -626,9 +626,9 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 12420,
             fallbackIcon = 136197,
-            fallbackName = { frFR = "Invocation de squelettes", enUS = "Summon Skeletons" },
+            fallbackName = { frFR = "Invoquer un serviteur squelette", enUS = "Summon Skeletal Servant" },
             caster = { frFR = "Nécromancien tête-de-mort", enUS = "Death's Head Necromancer" },
             isBoss = false,
             action = IM.ACTION.STOP,
@@ -640,9 +640,9 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 12466,
             fallbackIcon = 135906,
-            fallbackName = { frFR = "Vague de soins / Trait de sang", enUS = "Heal / Blood Bolt" },
+            fallbackName = { frFR = "Boule de feu", enUS = "Fireball" },
             caster = { frFR = "Acolyte tête-de-mort / Mordresh", enUS = "Death's Head Acolyte / Mordresh" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -674,7 +674,7 @@ IM:RegisterInstance({
     },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 10252,
             fallbackIcon = 136089,
             fallbackName = { frFR = "Éveil des gardiens de pierre", enUS = "Awaken Earthen Guardians" },
             caster = { frFR = "Archaedas", enUS = "Archaedas" },
@@ -688,9 +688,9 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 2120,
             fallbackIcon = 135812,
-            fallbackName = { frFR = "Choc de flammes / Chaîne d'éclairs", enUS = "Flamestrike / Chain Lightning" },
+            fallbackName = { frFR = "Choc de flammes", enUS = "Flamestrike" },
             caster = { frFR = "Invocateur ombrelame / Prophète trogg", enUS = "Shadowforge Conjurer / Stonevault Shaman" },
             isBoss = false,
             action = IM.ACTION.KICK,
@@ -735,9 +735,9 @@ IM:RegisterInstance({
     },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 11899,
             fallbackIcon = 135906,
-            fallbackName = { frFR = "Vague de soins / Totem guérisseur", enUS = "Healing Wave / Healing Ward" },
+            fallbackName = { frFR = "Totem guérisseur", enUS = "Healing Ward" },
             caster = { frFR = "Féticheur furie-des-sables / Hydromancienne", enUS = "Sandfury Witch Doctor / Shadowpriest" },
             isBoss = false,
             action = IM.ACTION.KICK,
@@ -749,9 +749,9 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 11641,
             fallbackIcon = 136071,
-            fallbackName = { frFR = "Maléfice (Hex)", enUS = "Hex" },
+            fallbackName = { frFR = "Maléfice", enUS = "Hex" },
             caster = { frFR = "Féticheur furie-des-sables / Zum'rah", enUS = "Sandfury Witch Doctor / Witch Doctor Zum'rah" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -769,9 +769,9 @@ IM:RegisterInstance({
             },
         },
         {
-            spellID = nil,
+            spellID = 11087,
             fallbackIcon = 136197,
-            fallbackName = { frFR = "Réveil des morts / Salve d'ombre", enUS = "Raise Dead / Shadow Bolt Volley" },
+            fallbackName = { frFR = "Réveiller un zombie de Zul'Farrak", enUS = "Awaken Zul'Farrak Zombie" },
             caster = { frFR = "Sorcier-docteur Zum'rah / Nécromancien", enUS = "Witch Doctor Zum'rah / Necromancer" },
             isBoss = true,
             action = IM.ACTION.STOP,
@@ -803,9 +803,9 @@ IM:RegisterInstance({
     },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 21909,
             fallbackIcon = 136102,
-            fallbackName = { frFR = "Chagrin de la terre / Repoussement", enUS = "Repulsive Gaze / Dust Field" },
+            fallbackName = { frFR = "Champ de poussière", enUS = "Dust Field" },
             caster = { frFR = "Princesse Theradras", enUS = "Princess Theradras" },
             isBoss = true,
             action = IM.ACTION.STOP,
@@ -823,9 +823,9 @@ IM:RegisterInstance({
             },
         },
         {
-            spellID = nil,
+            spellID = 5185,
             fallbackIcon = 135906,
-            fallbackName = { frFR = "Régénération / Toucher guérisseur", enUS = "Healing Touch / Rejuvenation" },
+            fallbackName = { frFR = "Toucher guérisseur", enUS = "Healing Touch" },
             caster = { frFR = "Gardienne de bosquet / Dryade corrompue", enUS = "Sister of Celebras / Dryad" },
             isBoss = false,
             action = IM.ACTION.KICK,
@@ -837,9 +837,9 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 21687,
             fallbackIcon = 136042,
-            fallbackName = { frFR = "Nuage de poison / Éclair de terre", enUS = "Poison Cloud / Earth Shock" },
+            fallbackName = { frFR = "Salve toxique", enUS = "Toxic Volley" },
             caster = { frFR = "Noxxion / Primordius", enUS = "Noxxion / Landslide" },
             isBoss = true,
             action = IM.ACTION.STOP,
@@ -903,9 +903,9 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 12890,
             fallbackIcon = 135812,
-            fallbackName = { frFR = "Sommeil profond (Eranikus)", enUS = "Deep Slumber (Eranikus)" },
+            fallbackName = { frFR = "Sommeil profond", enUS = "Deep Slumber" },
             caster = { frFR = "Ombre d'Eranikus", enUS = "Shade of Eranikus" },
             isBoss = true,
             action = IM.ACTION.STOP,
@@ -937,9 +937,9 @@ IM:RegisterInstance({
     },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 15586,
             fallbackIcon = 135906,
-            fallbackName = { frFR = "Guérison complète (Princesse)", enUS = "Greater Heal / Heal (Princess)" },
+            fallbackName = { frFR = "Soins", enUS = "Heal" },
             caster = { frFR = "Princesse Moira Barbe-de-Bronze / Prêtre crépuscule", enUS = "Princess Moira Bronzebeard / Twilight Priest" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -951,9 +951,9 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 15668,
             fallbackIcon = 135812,
-            fallbackName = { frFR = "Choc de flammes / Explosion des arcanes", enUS = "Flamestrike / Mind Blast" },
+            fallbackName = { frFR = "Salve de feu", enUS = "Fiery Burst" },
             caster = { frFR = "Magmus / Pyromancien de la Forge", enUS = "Magmus / Anvilrage Medic & Officer" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -978,9 +978,9 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 15585,
             fallbackIcon = 136197,
-            fallbackName = { frFR = "Mot de pouvoir : Bouclier / Soins", enUS = "Power Word: Shield / Heal" },
+            fallbackName = { frFR = "Prière de soins", enUS = "Prayer of Healing" },
             caster = { frFR = "Médecin du Marteau-du-Crépuscule", enUS = "Anvilrage Medic" },
             isBoss = false,
             action = IM.ACTION.KICK,
@@ -1012,9 +1012,9 @@ IM:RegisterInstance({
     },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 23023,
             fallbackIcon = 135812,
-            fallbackName = { frFR = "Déflagration / Malédiction de Drakkisath", enUS = "Conflagration / Flamestrike" },
+            fallbackName = { frFR = "Déflagration", enUS = "Conflagration" },
             caster = { frFR = "Général Drakkisath / Lanceur de flammes main-noire", enUS = "General Drakkisath / Blackhand Summoner" },
             isBoss = true,
             action = IM.ACTION.STOP,
@@ -1058,9 +1058,9 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 16468,
             fallbackIcon = 136197,
-            fallbackName = { frFR = "Maléfice de la Mère / Peur", enUS = "Mother's Milk / Fear" },
+            fallbackName = { frFR = "Lait maternel", enUS = "Mother's Milk" },
             caster = { frFR = "Matriarche de sang / Nécrolyte", enUS = "Bloodaxe Evoker / Spirestone Warlord" },
             isBoss = false,
             action = IM.ACTION.STOP,
@@ -1092,9 +1092,9 @@ IM:RegisterInstance({
     },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 7948,
             fallbackIcon = 136197,
-            fallbackName = { frFR = "Sacrifice / Trait de l'ombre", enUS = "Sacrifice / Shadow Bolt" },
+            fallbackName = { frFR = "Régénération sauvage", enUS = "Wild Regeneration" },
             caster = { frFR = "Alzzin le Modeleur / Immol'thar", enUS = "Alzzin the Wildshaper / Prince Tortheldrin" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -1119,9 +1119,9 @@ IM:RegisterInstance({
             roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
         },
         {
-            spellID = nil,
+            spellID = 7645,
             fallbackIcon = 136071,
-            fallbackName = { frFR = "Horion des arcanes / Explosion", enUS = "Arcane Explosion / Polymorph" },
+            fallbackName = { frFR = "Domination mentale", enUS = "Dominate Mind" },
             caster = { frFR = "Magistère Kalendris / Bien-né", enUS = "Magister Kalendris / Shen'dralar" },
             isBoss = true,
             action = IM.ACTION.KICK,

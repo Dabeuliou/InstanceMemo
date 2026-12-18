@@ -80,6 +80,32 @@ local function RegisterSlider(category, varKey, label, tooltip, defaultValue, mi
     return setting, initializer
 end
 
+local function RegisterDropdown(category, varKey, label, tooltip, defaultValue, getOptions, onChanged)
+    if not Settings.CreateDropdown then
+        return nil, nil
+    end
+    local setting = Settings.RegisterProxySetting(
+        category,
+        "IM_" .. varKey,
+        GetVarType("String"),
+        label,
+        defaultValue,
+        function()
+            return (IM.db and IM.db[varKey]) or defaultValue
+        end,
+        function(value)
+            if IM.db then
+                IM.db[varKey] = value
+            end
+            if onChanged then
+                onChanged(value)
+            end
+        end
+    )
+    local initializer = Settings.CreateDropdown(category, setting, getOptions, tooltip)
+    return setting, initializer
+end
+
 function IM.InitOptions()
     if not Settings or not Settings.RegisterVerticalLayoutCategory or not Settings.RegisterAddOnCategory then
         return
@@ -172,6 +198,25 @@ function IM.InitOptions()
 
     -- Fenêtre & Apparence
     AddSectionHeader(layout, L.OPT_SECTION_APPEARANCE)
+    RegisterDropdown(
+        category,
+        "theme",
+        L.OPT_THEME,
+        L.OPT_THEME_TT,
+        D.theme,
+        function()
+            local container = Settings.CreateControlTextContainer()
+            for _, themeKey in ipairs(IM.Theme.Order) do
+                container:Add(themeKey, IM.Theme.GetLabel(themeKey))
+            end
+            return container:GetData()
+        end,
+        function(val)
+            if IM.UI and IM.UI.SetTheme then
+                IM.UI:SetTheme(val)
+            end
+        end
+    )
     RegisterCheckbox(
         category,
         "locked",
@@ -192,7 +237,7 @@ function IM.InitOptions()
         L.OPT_BG_ALPHA,
         L.OPT_BG_ALPHA_TT,
         D.bgAlpha,
-        20,
+        0,
         100,
         5,
         function()
@@ -208,7 +253,7 @@ function IM.InitOptions()
         L.OPT_COMPACT_BG_ALPHA,
         L.OPT_COMPACT_BG_ALPHA_TT,
         D.compactBgAlpha,
-        15,
+        0,
         100,
         5,
         function()
@@ -224,7 +269,7 @@ function IM.InitOptions()
         L.OPT_FRAME_ALPHA,
         L.OPT_FRAME_ALPHA_TT,
         D.frameAlpha,
-        30,
+        10,
         100,
         5,
         function()

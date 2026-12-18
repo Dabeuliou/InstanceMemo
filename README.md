@@ -7,29 +7,30 @@
 ## Fonctionnalités v1.0.0
 
 - **Détection automatique d'instance** : charge automatiquement la fiche correspondante dès l'entrée en donjon ou en raid (via l'`instanceID` de `GetInstanceInfo()`), avec **fallback dynamique sur le Codex des donjons (`C_EncounterJournal`)** pour les futures instances non encore répertoriées sur Retail.
-- **Catalogue complet (227 fiches)** :
-  - **200 fiches WoW Retail** couvrant les **12 extensions** (*Midnight*, *The War Within*, *Dragonflight*, *Shadowlands*, *Battle for Azeroth*, *Legion*, *Warlords of Draenor*, *Mists of Pandaria*, *Cataclysm*, *Wrath of the Lich King*, *The Burning Crusade*, *Classic*).
-  - **26 fiches WoW Forever (1.60.1)** couvrant **100 % des donjons (19)** et **raids (7)** Classic.
+- **Catalogue complet (227 fiches, extensions d'origine)** :
+  - **200 fiches WoW Retail** classées dans leur **extension d'origine** sur les **12 extensions** (*Midnight*, *The War Within*, *Dragonflight*, *Shadowlands*, *Battle for Azeroth*, *Legion*, *Warlords of Draenor*, *Mists of Pandaria*, *Cataclysm*, *Wrath of the Lich King*, *The Burning Crusade*, *Classic*).
+  - **26 fiches WoW Forever (1.60.1)** couvrant **100 % des donjons (19)** et **raids (7)** Classic (avec `spellID` Classic dédiés).
   - **1 fiche d'aperçu** consultable hors instance à tout moment.
 - **Sélecteur d'instance intelligent** :
   - **Recherche instantanée** (nom FR/EN, ID ou extension).
   - Filtres **`Tous` | `Donjons` | `Raids`** et **grille de sélection d'extension en 1 clic** (3 colonnes).
-  - Liste regroupée par extension et par type avec bouton contextuel **`Auto`** pour revenir en 1 clic sur l'instance active.
+  - **Tri alphabétique des donjons** (avec normalisation des accents FR) et **ordre chronologique des patchs pour les raids**, avec bouton contextuel **`Auto`** pour revenir en 1 clic sur l'instance active.
 - **Liste des sorts prioritaires** :
-  - Nom du lanceur de sort (mob ou `[BOSS]`).
-  - Icône et nom localisé du sort récupérés dynamiquement via `C_Spell`, avec infobulle complète au survol (`GameTooltip:SetSpellByID`) enrichie d'un résumé tactique.
-  - Distinction **KICK** (interruption classique) vs **STOP** (contrôle : étourdissement, repoussement, désorientation…).
+  - Nom du lanceur de sort (mob ou `[BOSS]` avec contour doré sur l'icône).
+  - Icône et nom localisé du sort récupérés dynamiquement via `C_Spell`, avec **infobulle dédiée isolée** (`InstanceMemoSpellTooltip`, sans conflit avec les hooks globaux de `GameTooltip` tels que CastMetrics) et rafraîchissement en direct pendant le chargement asynchrone.
+  - Distinction **KICK** (interruption classique), **STOP** (contrôle : étourdissement, repoussement, désorientation…), **VOL** (Vol de sort Mage / purge magique) et **PURGE** (purge magique, apaisement d'Enrage, dissipation prioritaire).
   - Code couleur par priorité : **Rouge** (`Critique / Wipe`), **Jaune** (`Soin / Buff gênant`), **Orange** (`Important`).
   - Micro-notes tactiques adaptées automatiquement à votre fonction.
-- **Fenêtre légère, 3 modes d'affichage & personnalisation** :
-  - **Mode complet** : sélecteur d'instance, sélecteur de fonction (`Auto | Tous | Tank | Soins | DPS`), légende et micro-notes.
-  - **Mode compact (`C` ou `/im compact`)** : format mini-HUD pour donjon/raid avec uniquement l'en-tête allégé, la barre de priorité colorée, l'icône, le nom du sort, le lanceur et le badge `[KICK]`/`[STOP]` (hauteur ajustée automatiquement ; infobulle complète toujours disponible au survol).
+- **5 thèmes visuels en direct & 3 modes d'affichage** :
+  - **5 thèmes sélectionnables instantanément** (sans `/reload`, via Options ou `/im theme`) : **Grimoire & Or** (par défaut, médaillon parchemin & coins dorés), **Midnight**, **Blizzard Codex**, **Pierre Forgée** et **Ardoise sobre (v1.0)**.
+  - **Mode complet** : sélecteur d'instance, barre de rôle avec icônes natives (`Auto (DPS/Tank/Soins) | Tous | Tank | Soins | DPS`), légende `[Kick] [Stop] [Vol] [Purge]` et micro-notes.
+  - **Mode compact (`C` ou `/im compact`)** : format mini-HUD pour donjon/raid avec uniquement l'en-tête allégé, la barre de priorité colorée, l'icône, le nom du sort, le lanceur et le badge d'action (hauteur ajustée automatiquement ; infobulle complète toujours disponible au survol).
   - **Barre repliée (`-` / `+`)** : barre de titre minimale.
   - Déplaçable, redimensionnable au pixel près (poignée en bas à droite, dimensions mémorisées séparément en mode complet et compact), verrouillable (`V` / `D`) et masquable (`x`).
 - **Panneau d'options Blizzard natif** (`Échap > Options > AddOns > InstanceMemo`, bouton engrenage ou `/im options`) :
   - **Automatismes** : ouverture auto à l'entrée, masquage hors instance, fonction auto en instance, messages dans le chat.
   - **Mode compact** : passage auto en mode compact en instance (grise l'option manuelle), retour auto en mode complet dehors, hauteur auto en mode compact.
-  - **Fenêtre & Apparence** : verrouillage, infobulles au survol, opacité du fond (complet & compact), opacité globale et échelle (`70 %`–`130 %`).
+  - **Fenêtre & Apparence** : **thème visuel**, verrouillage, infobulles au survol, **opacité du fond (`0 %`–`100 %`, complet & compact)**, **opacité globale (`10 %`–`100 %`)** et échelle (`70 %`–`130 %`).
 - **Intégration TitanPanel (`LibDataBroker-1.1`)** :
   - Bouton natif sur la barre TitanPanel (catégorie *Informations*) sans dépendance obligatoire.
   - Infobulle au survol résumant l'instance active, le rôle et jusqu'à **8 sorts prioritaires**.
@@ -88,6 +89,7 @@ InstanceMemo est conçu comme un **pense-bête tactique statique** 100 % compati
 | `/im autoshow` | Activer/désactiver l'ouverture auto à l'entrée en instance connue |
 | `/im autohide` | Activer/désactiver le masquage auto en quittant une instance |
 | `/im options` (ou `opt`, `config`, `settings`) | Ouvrir le panneau des options Blizzard |
+| `/im theme [grimoire\|midnight\|codex\|stone\|slate]` | Changer le thème visuel en direct |
 | `/im reset` | Réinitialiser la position et l'état d'affichage |
 | `/im help` | Afficher l'aide dans le chat |
 
@@ -110,7 +112,17 @@ InstanceMemo est conçu comme un **pense-bête tactique statique** 100 % compati
 - **Filtre de difficulté (Retail)** : `Auto | Toutes | Normal | Héroïque | Mythique` avec détection auto via `difficultyID`.
 - **Éditeur de fiches personnalisées** : masquer/réafficher des sorts intégrés, ajouter/modifier des sorts perso (avec résolution par ID, bouton *Ma cible* et suggestions du Codex) et créer des fiches 100 % personnalisées.
 - **Partage communautaire** : export/import par string compact `IM1:...` et envoi direct en jeu entre joueurs utilisant InstanceMemo.
-- **Sections futures** : dissipations/purges de groupe, pièges de packs (frontals, tank busters), timings de Furie sanguinaire / Héroïsme.
+- **Utilitaire de groupe & classe** : dissipations alliées, purges / apaisements (*Enrage*) et **buffs à voler par les Mages (*Vol de sort*)**, avec mise en avant selon la classe jouée.
+- **Sections futures** : pièges de packs (frontals, tank busters), timings de Furie sanguinaire / Héroïsme.
+
+## Sources & Crédits
+
+- **Données tactiques, `spellID` et guides d'instances** :
+  - **Wowhead** (bases de données Retail et Classic)
+  - **Icy Veins**, **Method.gg**, **Raider.IO** et **Keystone.guru**
+  - **Wago.tools** et **Warcraft Wiki** (références d'icônes `fileDataID` et d'instances)
+  - **Blizzard Entertainment** (API natives `C_EncounterJournal` et `C_Spell`)
+- Développé avec l'assistance d'**Antigravity** (Google DeepMind).
 
 ## Licence
 

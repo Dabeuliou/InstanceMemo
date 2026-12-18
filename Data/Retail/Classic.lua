@@ -130,9 +130,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Classique — Donjon", enUS = "Classic — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 8399,
             fallbackIcon = 135906,
-            fallbackName = { frFR = "Vague de soins / Sommeil / Trait du Vide", enUS = "Healing Wave / Sleep / Void Bolt" },
+            fallbackName = { frFR = "Sommeil", enUS = "Sleep" },
             caster = { frFR = "Prêtresse / Gardien des profondeurs", enUS = "Blackfathom Priestess / Guardian of the Deep" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -184,16 +184,16 @@ IM:RegisterInstance({
     subtitle = { frFR = "Classique — Donjon", enUS = "Classic — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 11085,
             fallbackIcon = 135824,
-            fallbackName = { frFR = "Robot d'alerte / Chaîne d'éclairs / Bombes", enUS = "Alarm-o-Bot / Chain Lightning / Bombs" },
+            fallbackName = { frFR = "Chaîne d'éclairs", enUS = "Chain Bolt" },
             caster = { frFR = "Mekgénieur Thermojoncteur / Électrocuteur", enUS = "Mekgineer Thermaplugg / Dark Iron Agent" },
             isBoss = true,
             action = IM.ACTION.STOP,
             priority = IM.PRIORITY.CRITICAL,
             note = {
-                frFR = "Détruire/étourdir les Robots d'alerte et cliquer les boutons des piliers sur Thermojoncteur.",
-                enUS = "Destroy Alarm-o-Bots fast and click pillar buttons on Thermaplugg.",
+                frFR = "Détruire/étourdir les Robots d'alerte, s'écarter sur Chaîne d'éclairs et cliquer les boutons des piliers sur Thermojoncteur.",
+                enUS = "Destroy Alarm-o-Bots fast, spread for Chain Bolt, and click pillar buttons on Thermaplugg.",
             },
             roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
         },
@@ -263,9 +263,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Classique — Donjon", enUS = "Classic — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 6064,
             fallbackIcon = 136089,
-            fallbackName = { frFR = "Choc de flammes / Soins / Gardiens", enUS = "Flamestrike / Heal / Awaken Guardians" },
+            fallbackName = { frFR = "Soins", enUS = "Heal" },
             caster = { frFR = "Archaedas / Invocateur ombrelame", enUS = "Archaedas / Shadowforge Conjurer" },
             isBoss = true,
             action = IM.ACTION.KICK,
@@ -290,16 +290,16 @@ IM:RegisterInstance({
     subtitle = { frFR = "Classique — Donjon", enUS = "Classic — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 11641,
             fallbackIcon = 136071,
-            fallbackName = { frFR = "Maléfice / Vague de soins / Totem", enUS = "Hex / Healing Wave / Healing Ward" },
+            fallbackName = { frFR = "Maléfice", enUS = "Hex" },
             caster = { frFR = "Zum'rah / Féticheur furie-des-sables", enUS = "Witch Doctor Zum'rah / Sandfury Priest" },
             isBoss = true,
             action = IM.ACTION.KICK,
             priority = IM.PRIORITY.CRITICAL,
             note = {
-                frFR = "Détruire les totems de soins, kicker Maléfice et contrôler les zombies sur Zum'rah.",
-                enUS = "Destroy Healing Wards, kick Hex, and manage waves on the pyramid stairs.",
+                frFR = "Détruire les totems de soins, kicker Maléfice / Vague de soins et contrôler les zombies sur Zum'rah.",
+                enUS = "Destroy Healing Wards, kick Hex / Healing Wave, and manage waves on the pyramid stairs.",
             },
             roles = { IM.ROLE.TANK, IM.ROLE.HEALER, IM.ROLE.DAMAGER },
         },
@@ -317,16 +317,16 @@ IM:RegisterInstance({
     subtitle = { frFR = "Classique — Donjon", enUS = "Classic — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 21869,
             fallbackIcon = 136102,
-            fallbackName = { frFR = "Regard répulsif / Soins dryades", enUS = "Repulsive Gaze / Healing Touch" },
+            fallbackName = { frFR = "Regard répulsif", enUS = "Repulsive Gaze" },
             caster = { frFR = "Princesse Theradras / Dryade", enUS = "Princess Theradras / Sister of Celebras" },
             isBoss = true,
             action = IM.ACTION.STOP,
             priority = IM.PRIORITY.HIGH,
             note = {
-                frFR = "Theradras : s'éloigner pendant Champ de poussière et surveiller les resets d'aggro.",
-                enUS = "Theradras: run out of Dust Field and watch threat drops after Repulsive Gaze.",
+                frFR = "Theradras : s'éloigner pendant Champ de poussière, surveiller les resets d'aggro après Regard répulsif et couper les soins des dryades.",
+                enUS = "Theradras: run out of Dust Field, watch threat drops after Repulsive Gaze, and kick dryad Healing Touch.",
             },
             roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
         },
@@ -370,16 +370,16 @@ IM:RegisterInstance({
     subtitle = { frFR = "Classique — Donjon", enUS = "Classic — Dungeon" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 15586,
             fallbackIcon = 135906,
-            fallbackName = { frFR = "Soins (Moira) / Salve d'ombre", enUS = "Heal (Moira) / Shadow Bolt Volley" },
+            fallbackName = { frFR = "Soins", enUS = "Heal" },
             caster = { frFR = "Princesse Moira / Médecin du Crépuscule", enUS = "Princess Moira Bronzebeard / Anvilrage Medic" },
             isBoss = true,
             action = IM.ACTION.KICK,
             priority = IM.PRIORITY.CRITICAL,
             note = {
-                frFR = "Dans la salle du trône, assigner un kick sur Moira pour l'empêcher de soigner l'Empereur !",
-                enUS = "In the Imperial Seat, keep an interrupter on Moira so she never heals Thaurissan!",
+                frFR = "Dans la salle du trône, assigner un kick sur Moira pour l'empêcher de soigner l'Empereur (et couper Salve d'ombre sur les packs) !",
+                enUS = "In the Imperial Seat, keep an interrupter on Moira so she never heals Thaurissan (and kick Shadow Bolt Volley on trash)!",
             },
             roles = { IM.ROLE.TANK, IM.ROLE.DAMAGER },
         },
@@ -476,9 +476,9 @@ IM:RegisterInstance({
     subtitle = { frFR = "Classique — Raid 40 joueurs", enUS = "Classic — 40-Player Raid" },
     interrupts = {
         {
-            spellID = nil,
+            spellID = 19775,
             fallbackIcon = 135906,
-            fallbackName = { frFR = "Soins des Tisseurs-de-flamme (Sulfuron)", enUS = "Dark Mending (Sulfuron Harbinger)" },
+            fallbackName = { frFR = "Guérison ténébreuse", enUS = "Dark Mending" },
             caster = { frFR = "Prêtres de Sulfuron / Lucifron", enUS = "Flamewaker Priest / Lucifron" },
             isBoss = true,
             action = IM.ACTION.KICK,

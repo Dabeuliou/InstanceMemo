@@ -250,6 +250,7 @@ local function PrintHelp()
     IM:Print(IM.L.CHAT_HELP_AUTOSHOW)
     IM:Print(IM.L.CHAT_HELP_AUTOHIDE)
     IM:Print(IM.L.CHAT_HELP_OPTIONS)
+    IM:Print(IM.L.CHAT_HELP_THEME)
     IM:Print(IM.L.CHAT_HELP_RESET)
 end
 
@@ -337,6 +338,39 @@ local function HandleSlashCommand(input)
         if IM.OpenOptions then
             IM.OpenOptions()
         end
+    elseif cmd == "theme" then
+        local arg = rest and string.lower(rest:match("^%s*(.-)%s*$")) or ""
+        local THEME_ALIASES = {
+            grimoire = "GRIMOIRE",
+            gold = "GRIMOIRE",
+            ["or"] = "GRIMOIRE",
+            midnight = "MIDNIGHT",
+            void = "MIDNIGHT",
+            codex = "CODEX",
+            blizzard = "CODEX",
+            stone = "STONE",
+            pierre = "STONE",
+            slate = "CLASSIC_SLATE",
+            ardoise = "CLASSIC_SLATE",
+            classic = "CLASSIC_SLATE",
+            default = "GRIMOIRE",
+        }
+        local targetKey = THEME_ALIASES[arg]
+        if not targetKey and IM.Theme and IM.Theme.Order then
+            local curKey = (IM.db and IM.db.theme) or IM.DEFAULTS.theme
+            local nextIdx = 1
+            for idx, k in ipairs(IM.Theme.Order) do
+                if k == curKey then
+                    nextIdx = (idx % #IM.Theme.Order) + 1
+                    break
+                end
+            end
+            targetKey = IM.Theme.Order[nextIdx]
+        end
+        if targetKey and IM.UI and IM.UI.SetTheme then
+            local applied = IM.UI:SetTheme(targetKey)
+            IM:Print(string.format(IM.L.CHAT_THEME_SET, IM.Theme.GetLabel(applied)))
+        end
     elseif cmd == "reset" then
         IM.UI:ResetPosition()
         IM:CheckCurrentInstance(false)
@@ -371,6 +405,9 @@ eventFrame:SetScript("OnEvent", function(_, event, arg1, arg2)
         SLASH_INSTANCEMEMO2 = "/instancememo"
         SlashCmdList["INSTANCEMEMO"] = HandleSlashCommand
 
+        if IM.Theme and IM.Theme.ApplyPreset then
+            IM.Theme.ApplyPreset(IM.db.theme or IM.DEFAULTS.theme)
+        end
         IM.UI:Init()
         if IM.InitOptions then
             IM.InitOptions()
