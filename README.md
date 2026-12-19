@@ -114,6 +114,7 @@ InstanceMemo est conçu comme un **pense-bête tactique statique** 100 % compati
 - **Partage communautaire** : export/import par string compact `IM1:...` et envoi direct en jeu entre joueurs utilisant InstanceMemo.
 - **Utilitaire de groupe & classe** : dissipations alliées, purges / apaisements (*Enrage*) et **buffs à voler par les Mages (*Vol de sort*)**, avec mise en avant selon la classe jouée.
 - **Sections futures** : pièges de packs (frontals, tank busters), timings de Furie sanguinaire / Héroïsme.
+- **Localisation étendue** : traduction de l'interface (`Core\Locales.lua`) vers d'autres langues (`deDE`, `esES`/`esMX`, `itIT`, `ptBR`, `ruRU`…), résolution automatique du nom des instances dans la langue du client via `GetRealZoneText(instanceID)`, et ouverture aux contributions communautaires pour les notes tactiques.
 
 ## Sources & Crédits
 
